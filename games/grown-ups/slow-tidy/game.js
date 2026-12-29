@@ -46,15 +46,15 @@ $('#sound').onclick=()=>{save.mute=!save.mute;audioIcon();persist();pop()}
 let timer,state
 function toast(t){clearTimeout(timer);$('#msg').textContent=t;$('#msg').style.opacity=1;timer=setTimeout(()=>$('#msg').style.opacity=0,2200)}
 function modal(img,title,msg,actions){
- $('#badge').innerHTML=svg(img);$('h2').textContent=title;$('dialog p').innerHTML=msg
+ $('#badge').innerHTML=svg(img);$('dialog h2').textContent=title;$('dialog p').innerHTML=msg
  const area=$('dialog section');area.replaceChildren()
  actions.forEach(([name,fn],i)=>{let b=document.createElement('button');b.textContent=name;b.className='action '+(i===actions.length-1?'primary':'');b.onclick=()=>{dialog.close();fn?.()};area.append(b)})
  dialog.showModal()
 }
 
-const objects=art.flat().concat(food,dormArt),pan=$('#pan'),tray=$('#tray')
+const objects=art.flat().concat(food,dormArt,[['文具盒',pencilCase]]),pan=$('#pan'),tray=$('#tray')
 const draw=id=>svg(objects[id][1])
-const levels=[['午后书桌',12,3],['温馨卧室',16,4],['周末客厅',20,5],['暖阳厨房',16,5],['女生大学宿舍',dormOrders.length,5]]
+const levels=[['午后书桌',12,3],['温馨卧室',16,4],['周末客厅',20,5],['暖阳厨房',16,5],['女生大学宿舍',dormOrders.length,5],['书桌里的秘密',5,0]]
 function shuffled(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a
@@ -66,7 +66,7 @@ function sections(){return dorm()?6:3}
 function gameKey(){return save.hard?'hard-'+save.room:save.room}
 function undoLeft(){return save.hard?3-(state.spent||0):Infinity}
 function kitchen(){return save.room===3}
-function quota(k){return dorm()?dormOrders[k][1]:kitchen()?pantry[k][1]:4}
+function quota(k){return k===caseKind?1: dorm()?dormOrders[k][1]:kitchen()?pantry[k][1]:4}
 function label(k){return dorm()?dormOrders[k][0]:kitchen()?pantry[k][0]:objects[k][0]}
 function sample(k){return dorm()?dormOrders[k][2][0]:kitchen()?pantry[k][2][0]:k}
 function imageOf(id){return state.tiles[id].image??state.tiles[id].kind}
@@ -83,7 +83,7 @@ const kitchenGroups=[
  ['果蔬',[0,4]],['织物',[1,12]],['餐具',[2,6,11]],['厨具',[3,8]],
  ['茶饮',[7,10,13]],['烘焙',[5,9]],['零食',[14,15]]
 ]
-function groups(){return dorm()?dormFamilies:kitchen()?kitchenGroups:homeGroups}
+function groups(){return exploring()?[['文具',[0,1,3,5,caseKind]]]: dorm()?dormFamilies:kitchen()?kitchenGroups:homeGroups}
 
 function orders(size){
  if(dorm()){
@@ -156,6 +156,7 @@ function footprint(tile){
  return points
 }
 function deal(){
+ if(exploring())return deskDeal()
  const [,size,pressure]=levels[save.room],queue=orders(size)
  const tiles=[],stacks=anchors(0).length,piles=Array.from({length:stacks*sections()},()=>[])
  const used={},carry=Array(size).fill(0)
@@ -192,7 +193,7 @@ function deal(){
  }
  }
  arrange(tiles,piles)
- return {queue,tiles,piles,moves:[],scroll:0,scaleVersion:2}
+ return {queue,tiles,piles,moves:[],zone:0,scaleVersion:2}
 }
 function arrange(tiles,piles,keep=false){
  const stacks=anchors(0).length
@@ -259,7 +260,41 @@ function furniture(n){
  return svg(bg+scene,'0 0 600 500').replace('<svg','<svg preserveAspectRatio="none"')
 }
 let current
+const chapters=[
+ ['简单',[0,1]],['中等',[2,3]],['困难',[4]],['开发中',[5]]
+]
+const covers=[
+ [0,1,'#bce4d5'],[12,21,'#ffd5bf'],[15,13,'#c7dfef'],
+ [30,24,'#ffe1a1'],[shirt,pack,'#ead3e9'],[caseKind,5,'#afe0d4']
+]
+function showLibrary(){
+ for(const f of flights.values())f.cancel()
+ flights.clear()
+ $('main').hidden=true
+ $('#library').hidden=false
+ $('#playMode').textContent=save.hard?'困难模式':'普通模式'
+ $('#chapters').innerHTML=chapters.map(([name,ids])=>
+  '<section><h2>'+name+'</h2>'+ids.map(i=>{
+   const [a,b,bg]=covers[i],game=save.games[save.hard?'hard-'+i:i]
+   const subtitle=['书架与窗边柜','卧室里的日用品','玩具和零食','锅碗与食材','六个区域，整理整个宿舍','移开笔记本，探索抽屉和文具盒'][i]
+   const progress=game?.moves.length?(game.moves.length===game.tiles.length?'已完成 ✓':'继续 · '+game.moves.length+'/'+game.tiles.length):subtitle
+   const art=svg(g('translate(8 12) rotate(-12 45 45) scale(.85)',objects[a][1])+g('translate(63 46) rotate(15 25 25) scale(.55)',objects[b][1]),'0 0 125 110')
+   return '<button data-room="'+i+'"><span style="background:'+bg+'">'+art+'</span><strong>'+levels[i][0]+'<small>'+progress+'</small></strong><b>›</b></button>'
+  }).join('')+'</section>'
+ ).join('')
+}
+$('#chapters').onclick=ev=>{
+ const card=ev.target.closest('[data-room]')
+ if(!card)return
+ save.room=+card.dataset.room
+ loadRoom()
+}
+$('.brand').onclick=ev=>{ev.preventDefault();showLibrary()}
 function loadRoom(){
+ $('#library').hidden=true
+ $('main').hidden=false
+ $('main').classList.toggle('exploring',exploring())
+
  state=save.games[gameKey()]??=deal()
  if(state.scaleVersion!==2){
  // Upgrade existing layouts in place, preserving the order, moves and tray.
@@ -271,9 +306,16 @@ function loadRoom(){
  $('main').classList.toggle('dorm',dorm())
  $('#mode').textContent=save.hard?'困难':'普通'
  $('#mode').classList.toggle('hard',!!save.hard)
- $('#mode').setAttribute('aria-pressed',!!save.hard)
- $('#places').innerHTML=dorm()?dormZones.map((name,i)=>'<button data-zone="'+i+'">'+name+'</button>').join(''):''
- desk.innerHTML=Array.from({length:sections()},(_,i)=>i).map(i=>'<div class="zone"><div class="furniture">'+(dorm()?dormBackdrop(i):kitchen()?cookingZone(i):furniture((i+save.room)%3))+'</div></div>').join('')
+ $('#mode').ariaLabel='难度设置，当前'+$('#mode').textContent+'模式'
+ state.zone??=Math.round((state.scroll||0)*(sections()-1))
+ $('#places').innerHTML=zoneNames().map((name,i)=>'<button data-zone="'+i+'">'+name+'<small></small></button>').join('')
+ desk.innerHTML=Array.from({length:sections()},(_,i)=>i).map(i=>'<div class="zone"><div class="furniture">'+(exploring()?deskScene(i):dorm()?dormBackdrop(i):kitchen()?cookingZone(i):furniture((i+save.room)%3))+'</div></div>').join('')
+ if(exploring()){
+  const handle=document.createElement('button')
+  handle.id='drawerHandle'
+  handle.onclick=()=>openContainer(1)
+  desk.firstElementChild.append(handle)
+ }
  state.piles.forEach((stack,n)=>{
  stack.forEach(id=>{
  const tile=state.tiles[id],button=document.createElement('button'),zone=desk.children[tile.zone]
@@ -285,7 +327,6 @@ function loadRoom(){
  zone.append(button)
  })
  })
- pan.scrollLeft=state.scroll*(pan.scrollWidth-pan.clientWidth);showPosition()
  refresh();persist()
 }
 function node(id){return desk.querySelector('[data-id="'+id+'"]')}
@@ -313,9 +354,7 @@ function refresh(after){
  $('#bins').innerHTML=active.map((k,i)=>'<button class="bin">'+binFace(i,k,landed(k))+'</button>').join('')
  document.querySelectorAll('.bin').forEach((b,i)=>b.onclick=()=>{
  let k=active[i];if(k==null)return
- let found=tops.filter(id=>state.tiles[id].kind===k)
- if(found.length)focusTile(found[0])
- else toast('剩下的'+label(k)+'都被压住了，先腾出上层')
+ toast(label(k)+' · 已收纳 '+current.counts[k]+' / '+quota(k))
  })
  tray.dataset.info='暂存  '+held.length+' / 5'
  tray.innerHTML=rep(5,i=>'<button class="slot" aria-label="'+(held[i]==null?'空位':objects[imageOf(held[i])][0])+'">'+(held[i]==null?'':piece(held[i]))+'</button>')
@@ -323,13 +362,23 @@ function refresh(after){
  if(flights.has(id))tray.children[index].firstElementChild.style.visibility='hidden'
  }
  $('#undo').lastChild.textContent=save.hard?'撤回 '+undoLeft()+'/3':'撤回'
- $('#undo').classList.toggle('spent',!undoLeft())
- $('#hint').lastChild.textContent=tops.length?'提示':'再玩一次'
+ $('#undo').disabled=!undoLeft()||!state.moves.length
+ updateHints()
+ if(exploring())updateDesk()
+ showPosition()
  if(tops.length&&held.length===5&&!tops.some(id=>active.includes(state.tiles[id].kind)))toast(undoLeft()?'暂存已满，没有可入箱的物品。可以撤回几步':'暂存已满，撤回已用完。点右上角重新开局')
 }
+function hintsLeft(){return save.hard?0:Math.max(0,5-(state.hintsUsed||0))}
+function updateHints(){
+ const done=!current.tops.length
+ $('#hint').hidden=!!save.hard&&!done
+ $('#hint').disabled=!done&&!hintsLeft()
+ $('#hint').lastChild.textContent=done?'再玩一次':'提示 '+hintsLeft()+'/5'
+}
 function focusTile(id){
- const a=node(id).getBoundingClientRect()
- pan.scrollBy({left:a.left+a.width/2-pan.clientWidth/2,behavior:'smooth'});light(id)
+ if(exploring())state.opened=Math.max(state.opened,state.tiles[id].zone)
+ goZone(state.tiles[id].zone)
+ light(id)
 }
 function blocked(id){
  let above=id
@@ -339,6 +388,7 @@ function blocked(id){
 }
 function pick(id){
  if(slid||current.taken.has(id))return
+ if(exploring()&&id===16&&!current.tops.includes(id))return openContainer(2)
  if(!current.tops.includes(id))return blocked(id)
  const {kind}=state.tiles[id],slot=current.active.indexOf(kind)
  const held=current.held
@@ -359,7 +409,11 @@ function pick(id){
  for(const {slot:changed} of events){
  bins.children[changed].animate([{opacity:.3,translate:'0 -12%'},{opacity:1,translate:'0 0'}],220)
  }
- if(after.held.length<held.length)toast('暂存区自动收好 '+(held.length-after.held.length)+' 件')
+ if(exploring()&&state.zone===2&&!after.tops.some(j=>state.tiles[j].zone===2)){
+  goZone(1)
+  toast('文具盒空了，现在可以收起它了')
+ }
+ else if(after.held.length<held.length)toast('暂存区自动收好 '+(held.length-after.held.length)+' 件')
 }
 
 function landed(k){
@@ -403,35 +457,95 @@ function fly(id,source,target,storage,delay=0){
  bin.animate([{scale:'1'},{scale:'1.07 .91'},{scale:'.98 1.05'},{scale:'1'}],210)
  }
  pop(storage?280:540)
- if(!flights.size&&!current.tops.length&&!dialog.open)finish()
+ if(!flights.size&&!current.tops.length&&!dialog.open&&!mapDialog.open)finish()
  }
 }
 function finish(){modal(star,'收好啦！',state.tiles.length+' 件物品都归位了。',[['换个布局',shuffle],['下个房间',()=>switchRoom(1)]])}
-function showPosition(){
- $('#scroll').value=pan.scrollLeft/Math.max(1,pan.scrollWidth-pan.clientWidth)*1000
- if(!dorm())return
- const width=desk.getBoundingClientRect().width/sections()
- for(const b of $('#places').children){
- const x=+b.dataset.zone*width
- b.classList.toggle('visible',x+width>pan.scrollLeft+30&&x<pan.scrollLeft+pan.clientWidth-30)
+function zoneNames(){
+ if(exploring())return ['桌面','抽屉','文具盒']
+ if(dorm())return dormZones
+ if(kitchen())return ['水槽','灶台','置物架']
+ return [0,1,2].map(i=>['书架','沙发','窗边柜'][(i+save.room)%3])
+}
+function pageSize(){
+ if(exploring())return 1
+ return window.innerWidth<=window.innerHeight||window.innerWidth<720?1:
+   sections()===3||window.innerWidth>=window.innerHeight*1.95?3:2
+}
+function pageStart(){return Math.floor(state.zone/pageSize())*pageSize()}
+function showPosition(animate=false){
+ if($('main').hidden)return
+ const size=pageSize(),start=pageStart(),visible=Math.min(size,sections()-start)
+ const width=Math.min(pan.clientWidth/visible,pan.clientHeight*1.2)
+ desk.style.width=width*visible+'px'
+ desk.style.height=width/1.2+'px'
+ const left=Array(sections()).fill(0)
+ state.tiles.forEach((t,id)=>{if(!current.taken.has(id))left[t.zone]++})
+ for(let i=0;i<sections();i++){
+ const zone=desk.children[i],tab=$('#places').children[i]
+ zone.style.transition=animate?'':'none'
+ zone.style.width=width+'px'
+ zone.style.transform='translateX('+((i-start)*100)+'%)'
+ zone.inert=i<start||i>=start+visible
+ tab.setAttribute('aria-pressed',!zone.inert)
+ tab.classList.toggle('clear',!left[i])
+ tab.disabled=exploring()&&i>state.opened
+ tab.querySelector('small').textContent=tab.disabled&&left[i]?'未打开':left[i]||'✓'
  }
+ $('#title').dataset.progress=(state.moves.length-current.held.length)+' / '+state.tiles.length
 }
+function goZone(i){
+ if(i<0||i>=sections()||$('main').hidden)return
+ if(exploring()&&i>state.opened)return toast(i===1?'请先拉开抽屉':'请先打开文具盒')
+ const previous=pageStart()
+ state.zone=i
+ showPosition(Math.abs(pageStart()-previous)===pageSize()&&sections()%pageSize()===0)
+ persist()
+}
+function turn(dir){goZone(pageStart()+dir*pageSize())}
 $('#places').onclick=ev=>{
- const i=ev.target.dataset.zone
- if(i==null)return
- const width=desk.getBoundingClientRect().width/sections()
- pan.scrollTo({left:(+i+.5)*width-pan.clientWidth/2,behavior:'smooth'})
+ const tab=ev.target.closest('[data-zone]')
+ if(tab)goZone(+tab.dataset.zone)
 }
-window.addEventListener('resize',showPosition)
-$('#mode').onclick=()=>{
- save.hard=!save.hard;loadRoom()
- toast(save.hard?'困难模式 · 每局可撤回 3 步，剩 '+undoLeft()+' 步':'普通模式 · 无限撤回')
+window.addEventListener('resize',()=>showPosition())
+const mapDialog=$('#map'),previews=$('#previews')
+$('#overview').onclick=()=>{
+ $('#mapTitle').textContent=levels[save.room][0]+' · 全景'
+ previews.replaceChildren()
+ zoneNames().forEach((name,i)=>{
+ if(exploring()&&i>state.opened){
+  const locked=document.createElement('div')
+  locked.className='sealed'
+  locked.textContent=name+(i===2&&current.taken.has(16)?' · 已收好':' · 未打开')
+  previews.append(locked)
+  return
+ }
+ const card=document.createElement('div'),zone=desk.children[i].cloneNode(true)
+ zone.removeAttribute('style')
+ zone.inert=true
+ zone.querySelectorAll('.glow').forEach(el=>el.classList.remove('glow'))
+ zone.querySelectorAll('[hidden]').forEach(el=>el.remove())
+ const count=zone.querySelectorAll('.item').length
+ card.className='preview'
+ card.classList.toggle('visible',!desk.children[i].inert)
+ const link=document.createElement('button')
+ link.innerHTML=name+'<small>'+(count?'剩 '+count+' 件':'✓ 已整理')+'</small>'
+ link.onclick=()=>{mapDialog.close();goZone(i)}
+ card.append(zone,link)
+ previews.append(card)
+ })
+ mapDialog.showModal()
 }
+$('#closeMap').onclick=()=>mapDialog.close()
+mapDialog.onclose=()=>{if(!mapDialog.open)previews.replaceChildren()}
+$('#mode').onclick=()=>modal(logo,'难度设置','普通 · 每局 5 次提示，无限撤回<br>困难 · 无提示，每局可撤回 3 次<br>两种模式独立保存进度。',[
+ ['取消'],[save.hard?'切换为普通':'切换为困难',()=>{save.hard=!save.hard;loadRoom()}]
+])
 function shuffle(){delete save.games[gameKey()];loadRoom()}
 function switchRoom(d){save.room=(save.room+d+levels.length)%levels.length;loadRoom()}
 $('#prev').onclick=()=>switchRoom(-1)
 $('#next').onclick=()=>switchRoom(1)
-$('#reset').onclick=()=>modal(star,'重新整理？','只会重置当前房间的进度。',[['取消'],['原局重来',()=>{state.moves=[];state.spent=0;refresh();persist()}],['换布局',shuffle]])
+$('#reset').onclick=()=>modal(star,'重新整理？','只会重置当前房间的进度。',[['取消'],['原局重来',()=>{state.moves=[];state.spent=0;state.hintsUsed=0;state.zone=0;state.opened=0;refresh();persist()}],['换布局',shuffle]])
 $('#undo').onclick=()=>{
  if(!state.moves.length)return toast('还没有拿起物品')
  if(!undoLeft())return toast("本局撤回已用完，可继续整理或重新开局")
@@ -451,6 +565,7 @@ function route(prefix){
 $('#hint').onclick=()=>{
  let {tops,active,held}=current
  if(!tops.length)return shuffle()
+ if(!hintsLeft())return
  let options=tops.filter(i=>active.includes(state.tiles[i].kind))
  if(held.length<5)options.push(Math.min(...tops))
  let next=options.find(id=>route([...state.moves,id]))
@@ -458,11 +573,20 @@ $('#hint').onclick=()=>{
  let prefix=state.moves.slice()
  while(prefix.length&&!route(prefix))prefix.pop()
  const count=state.moves.length-prefix.length
- if(count>undoLeft())return modal(logo,'这条路线需要撤回 '+count+' 步','本局还剩 '+undoLeft()+' 步撤回。可以继续尝试，或重新开局。',[['继续整理'],['重新开局',()=>$('#reset').click()]])
  return modal(logo,'换条路线试试？','撤回 '+count+' 步后，有一条可以收完的路线。<br>也可以保留当前进度，自己继续找。',[['自己试试'],['撤回并提示',()=>{
- if(save.hard)state.spent=(state.spent||0)+count
  state.moves=prefix;refresh();persist();$('#hint').click()
  }]])
+ }
+ state.hintsUsed=(state.hintsUsed||0)+1
+ updateHints()
+ if(exploring()&&state.tiles[next].zone>state.opened){
+  goZone(state.opened)
+  if(state.opened===0){
+   $('#drawerHandle').animate([{scale:'1'},{scale:'1.12'},{scale:'1'}],{duration:450,iterations:3})
+   return toast('拉开桌面下方的抽屉')
+  }
+  light(16)
+  return toast('打开文具盒，看看里面')
  }
  focusTile(next);toast((active.includes(state.tiles[next].kind)?'收进箱子':'先暂存')+' · '+objects[imageOf(next)][0])
 }
@@ -475,17 +599,32 @@ $('#catalog').onclick=()=>{
  modal(logo,'本房间 · '+groups().length+' 大类',list,[['继续整理']])
 }
 tray.onclick=()=>toast('暂存物品会在对应箱子出现时自动归位')
-$('#help').onclick=()=>modal(logo,'先找箱子上的物品','左右滑动查看整个房间，点击亮色物品。<br>暗色物品被压住了，点它能看到谁在上面。<br>三个箱子同时开放，装满一个就换一个。<br>其他物品先放进 5 个暂存格，之后自动入箱。<br>下方可切换模式，两种模式独立存档。<br>普通无限撤回，困难每局仅 3 步。',[['知道啦']])
+$('#help').onclick=()=>modal(logo,'先找箱子上的物品',(exploring()?'移开笔记本，拉开抽屉。取下胶带后点开文具盒，清空后把盒子也收好。<br>':'')+'左右滑动翻页，点区域名称或全景图直接前往。数字表示区域剩余件数。<br>点亮色物品收纳，点暗色物品查看遮挡。<br>三个箱子装满即换，暂存格最多放 5 件，之后自动入箱。<br>点右下角模式设置难度。普通每局 5 次提示、无限撤回，困难无提示、每局可撤回 3 次。',[['知道啦']])
 $('#title').onclick=()=>toast('已装箱 '+(state.moves.length-current.held.length)+' / '+state.tiles.length+' 件')
 let slid=false,grab
-pan.onpointerdown=ev=>{slid=false;if(ev.pointerType==='mouse')grab={x:ev.clientX,left:pan.scrollLeft}}
-window.onpointermove=ev=>{
- if(!grab)return
- let dx=ev.clientX-grab.x
- if(Math.abs(dx)>5)slid=true
- if(slid)pan.scrollLeft=grab.left-dx
+pan.onpointerdown=ev=>{
+ if(!ev.isPrimary||ev.button!==0)return
+ slid=false
+ grab={id:ev.pointerId,x:ev.clientX,y:ev.clientY}
 }
-window.onpointerup=window.onpointercancel=()=>{grab=null;setTimeout(()=>slid=false,0)}
+window.addEventListener('pointermove',ev=>{
+ if(grab?.id!==ev.pointerId)return
+ if(Math.abs(ev.clientX-grab.x)>8)slid=true
+})
+window.addEventListener('pointerup',ev=>{
+ if(grab?.id!==ev.pointerId)return
+ const dx=ev.clientX-grab.x,dy=ev.clientY-grab.y
+ grab=null
+ if(Math.abs(dx)>Math.max(32,Math.abs(dy))){
+ slid=true
+ turn(dx<0?1:-1)
+ }
+})
+window.addEventListener('pointercancel',()=>{grab=null;slid=false})
+pan.addEventListener('click',ev=>{
+ if(slid&&ev.detail)ev.stopImmediatePropagation()
+ slid=false
+},true)
 // Only assist a touch on empty space. Painted objects always get first refusal.
 pan.addEventListener('click',ev=>{
  if(ev.pointerType!=='touch'||slid||ev.target.closest('.item'))return
@@ -497,13 +636,19 @@ pan.addEventListener('click',ev=>{
  }
  }
 })
-pan.onwheel=ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX))pan.scrollLeft+=ev.deltaY}
-pan.onscroll=()=>{state.scroll=pan.scrollLeft/Math.max(1,pan.scrollWidth-pan.clientWidth);showPosition()}
-$('#scroll').oninput=ev=>pan.scrollLeft=ev.target.value*(pan.scrollWidth-pan.clientWidth)/1000
-for(let dir of [-1,1])$(dir<0?'#left':'#right').onclick=()=>pan.scrollBy({left:dir*pan.clientWidth*.77,behavior:'smooth'})
+let wheelUntil=0
+pan.onwheel=ev=>{
+ const delta=Math.abs(ev.deltaX)>Math.abs(ev.deltaY)?ev.deltaX:ev.deltaY
+ if(Math.abs(delta)<3)return
+ if(performance.now()>wheelUntil)turn(Math.sign(delta))
+ wheelUntil=performance.now()+180
+}
+window.addEventListener('keydown',ev=>{
+ if($('main').hidden||dialog.open||mapDialog.open||ev.altKey||ev.ctrlKey||ev.metaKey)return
+ if(ev.key==='ArrowLeft'||ev.key==='ArrowRight')turn(ev.key==='ArrowLeft'?-1:1)
+})
 window.addEventListener('pagehide',persist)
-if(!save.dormIntroduced){save.dormIntroduced=true;save.room=4}
-loadRoom()
+showLibrary()
 
 
 

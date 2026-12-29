@@ -20,7 +20,7 @@ nav svg,.controls svg{width:55%;height:55%}
 .controls{gap:1vw}
 button:hover{filter:brightness(1.04)}
 button:active{translate:0 2px}
-#desk{position:absolute;top:13%;height:54%;left:50%;transform:translateX(-50%);width:min(84%,142vh);touch-action:none}
+
 .item{position:absolute;width:min(13.7%,20vh);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a));pointer-events:none;filter:drop-shadow(1px 5px 0 #8b47283b) drop-shadow(0 4px 3px #8b47281f);cursor:grab;transition:filter .16s}
 .item svg *:not(g){pointer-events:visiblePainted}
 .item[inert] *{pointer-events:none!important}.item:hover,.item:focus-visible,.lift{filter:drop-shadow(0 0 3px white) drop-shadow(0 8px 5px #87513155);scale:1.04;transform-origin:0 0}
@@ -45,7 +45,7 @@ dialog svg{height:80px}dialog p{line-height:1.9;font-weight:500;margin:12px 0 22
 header{align-items:flex-start;padding-top:1.5vh;height:16%}
 nav{top:9vh;font-size:17px;gap:10px}
 .controls{gap:7px}.controls button,nav button{width:37px}
-#desk{width:90%;top:17%;height:57%}.item{width:min(24%,13vh)}
+.item{width:min(24%,13vh)}
 #plant{top:6%}#cloth{top:15%;height:30%}
 #bins{height:min(16%,26vw);bottom:10%;gap:1.3vw}.bin{width:31%}
 .label{font-size:4vw;width:78%;left:11%;height:42%;border-radius:7px;border-width:1.5px;gap:.25em}
@@ -53,14 +53,31 @@ nav{top:9vh;font-size:17px;gap:10px}
 }
 @media(max-height:510px) and (orientation:landscape){.brand{font-size:20px}.controls button,nav button{width:34px}.pill{padding:2px 12px;font-size:12px}.label{border-radius:6px;border-width:1px}}
 </style><link rel="stylesheet" href="layers.css"></head>
-<body><main>
+<body>
+<section id="library" aria-label="关卡目录">
+ <div class="shelfTop"><a href="../index.html">‹ 大朋友专区</a><span id="playMode"></span></div>
+ <h1>慢慢收</h1><p>选个地方，慢慢整理</p>
+ <div id="chapters"></div>
+</section>
+<main hidden>
 <div id="wood"></div><div id="plant"></div><div id="cloth"></div>
-<header><a class="brand" href="../index.html" aria-label="返回大朋友专区" title="返回大朋友专区" style="color:inherit;text-decoration:none">慢慢收</a><nav><button id="prev" aria-label="上一个场景"></button><span id="title"></span><button id="next" aria-label="下一个场景"></button></nav>
+<header><a class="brand" href="#library" aria-label="返回关卡目录" title="返回关卡目录" style="color:inherit;text-decoration:none">选关</a><nav><button id="prev" aria-label="上一个场景"></button><span id="title"></span><button id="next" aria-label="下一个场景"></button></nav>
 <div class="controls"><button id="sound" aria-label="音效"></button><button id="reset" title="重新摆放" aria-label="重新摆放"></button><button id="help" aria-label="玩法说明"></button></div></header>
 <div id="pan"><div id="desk"></div></div><div id="tray"></div><div id="bins"></div><div id="msg" role="status"></div>
-<div id="places"></div><footer><button class="pill" title="切换普通 / 困难模式" id="mode">普通</button><button id="left" aria-label="向左看">‹</button><input aria-label="左右探索房间" id="scroll" type="range" min="0" max="1000" value="0"><button id="right" aria-label="向右看">›</button><button class="pill" id="catalog">图鉴</button><button class="pill" id="undo">撤回</button><button class="pill" id="hint">提示</button></footer>
+<div id="places" role="group" aria-label="切换区域"></div>
+<footer>
+ <button class="pill" id="overview">全景</button>
+ <button class="pill" id="catalog">图鉴</button>
+ <button class="pill" id="undo">撤回</button>
+ <button class="pill" id="hint">提示</button>
+ <button class="pill" id="mode" title="难度设置">普通</button>
+</footer>
 <dialog><div id="badge"></div><h2></h2><p></p><section></section></dialog>
-</main><script src="art.js"></script><script src="kitchen.js"></script><script src="dorm.js"></script><script src="game.js"></script></body></html>
+<dialog id="map" aria-labelledby="mapTitle">
+ <div class="mapHead"><h2 id="mapTitle"></h2><button class="pill" id="closeMap">返回</button></div>
+ <div id="previews"></div>
+</dialog>
+</main><script src="art.js"></script><script src="kitchen.js"></script><script src="dorm.js"></script><script src="explore.js"></script><script src="game.js"></script></body></html>
 
 
 
