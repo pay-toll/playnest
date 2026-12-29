@@ -1,0 +1,15 @@
+for (const cover of document.querySelectorAll('[data-items]')) {
+  const items = cover.dataset.items.split(' ').map(i => art.flat()[i][1])
+  const box = e(180,231,118,13,'#66402224',0)
+    + r(75,113,210,110,17,tan,4)
+    + g('translate(62 57) rotate(-18 50 50)', items[0])
+    + g('translate(192 53) rotate(22 50 50)', items[2])
+    + g('translate(112 22) scale(1.36)', items[1])
+    + r(75,134,210,95,16,'#74bba5',4)
+    + r(66,120,228,27,9,'#9dddc4',4)
+    + r(142,166,76,36,7,cream)
+    + g('translate(161 165) scale(.38)',star)
+    + g('translate(28 37) scale(.35)',star)
+    + g('translate(277 83) scale(.43)',star)
+  cover.innerHTML = svg(box,'0 0 360 280')
+}

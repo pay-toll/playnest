@@ -1,0 +1,88 @@
+.home {
+  background: radial-gradient(#eae1cd 1.3px, transparent 1.5px) 0 0 / 24px 24px #faf5e9;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+}
+.shelf { width: min(1120px, 92%); text-align: center; margin: 54px auto 10vh; }
+.shelf h1 { font: 900 clamp(2.2rem, 7vw, 5rem)/1.05 "Arial Rounded MT Bold", system-ui, sans-serif; letter-spacing: -.035em; }
+.shelf h1 span { color: #c75134; }
+.shelf > p { margin: 12px 0 38px; font-size: 1.18rem; font-weight: 700; color: #556e62; }
+.shelf nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 2vw, 26px); }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .shelf nav { grid-template-columns: repeat(2, 1fr); }
+}
+#field.patrol {
+  background: linear-gradient(#6051ae, #9783dc 60%, #f6bace);
+  touch-action: none;
+}
+.patrol canvas { cursor: crosshair; }
+.shelf nav a {
+  padding: 9px; text-align: left; background: #fffdf8; color: inherit; text-decoration: none;
+  border-radius: 28px; border: 1px solid #ded5c1; box-shadow: 0 7px #e6dcc5;
+  transition: transform .18s;
+}
+.shelf nav a:hover, .shelf nav a:focus-visible { transform: translateY(-6px); }
+.shelf canvas { height: auto; border-radius: 20px; }
+.shelf nav a div { position: relative; padding: 17px 44px 15px 10px; }
+.shelf nav a div::after {
+  content: "▶"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 38px; height: 38px; padding-left: 2px;
+  color: white; background: #1c6559; border-radius: 50%;
+}
+.shelf h2 { font: 800 clamp(1.1rem, 2.1vw, 1.62rem)/1.2 system-ui, sans-serif; letter-spacing: -.04em; }
+.shelf nav a p { margin-top: 5px; color: #546b62; font-size: .93rem; }
+#score { min-width: 68px; text-align: center; font-size: 1.3rem; font-weight: bold; }
+#field {
+  position: relative; height: clamp(310px, 60svh, 590px); border-radius: 18px; overflow: hidden;
+  background: radial-gradient(#f5be66 10%, transparent 11%) 0 0 / 72px 72px #ffdf9b;
+  touch-action: manipulation; user-select: none; container-type: size;
+}
+.expanded #field { flex: 1; min-height: 0; }
+#field.hamster {
+  background: radial-gradient(#a9da83 5%, transparent 6%) 0 0 / 39px 39px #93cc77;
+}
+.hole {
+  position: absolute; width: min(26%, 180px); height: 10%; transform: translate(-50%, -50%);
+  border-radius: 50%; background: #624436; box-shadow: inset 0 9px #453328, 0 6px #c4e588;
+}
+#target {
+  cursor: pointer; position: absolute; padding: 0; border: 0; background: transparent; z-index: 1;
+  width: min(30%, 33cqh, 152px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; touch-action: manipulation;
+}
+.mouse #target { transition: left 1.5s ease-in-out, top 1.5s ease-in-out; }
+.hamster #target { transform: translate(-50%, -81%); }
+.hamster, .hamster #target { cursor: none; }
+.hammer {
+  position: absolute; pointer-events: none; z-index: 3;
+  font-size: min(3cqw, 3.8cqh, 18px);
+  width: 4.5em; height: .95em; margin-top: -1.55em;
+  background: #ffca54; border: .16em solid #69352d; border-radius: 1em;
+  transform-origin: 90% 50%; rotate: 38deg;
+}
+.hammer::after {
+  content: ""; position: absolute; left: -1.25em; top: -1.18em;
+  width: 2em; height: 2.65em; border: .16em solid #69352d; border-radius: .55em;
+  background: linear-gradient(#ff9173 18%, #e34d40 18% 79%, #b83139 79%);
+  box-shadow: inset .3em 0 #ffffff40;
+}
+.star {
+  position: absolute; pointer-events: none; z-index: 2; font-size: 2.5rem;
+  animation: rise .65s ease-out forwards;
+}
+@keyframes rise {
+  from { transform: translate(-50%,-50%) scale(.6); }
+  to { transform: translate(-50%,-140%) scale(1.4); opacity: 0; }
+}
+@media (max-width: 760px) {
+  .shelf { margin: 32px auto; max-width: 480px; }
+  .shelf > p { margin-bottom: 24px; }
+  .shelf nav { grid-template-columns: 1fr; gap: 16px; }
+  .shelf nav a { display: flex; align-items: center; padding: 6px; border-radius: 21px; }
+  .shelf canvas { width: 37%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .shelf nav a div { flex: 1; padding-right: 34px; }
+  .shelf nav a div::after { right: 0; width: 30px; height: 30px; font-size: 13px; }
+  .shelf nav a p { font-size: .8rem; }
+}
+

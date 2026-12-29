@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roach Patrol</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="controls.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="roach.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="index.html">← All games</a>
+    <header class="masthead">
+      <div>
+        <h1>Roach Patrol</h1>
+        <p>Move your mouse or drag to fly. Your cat shoots bubbles all by itself!</p>
+      </div>
+    </header>
+    <section class="game">
+      <div id="field" class="patrol">
+        <canvas id="sky" aria-label="Steer the flying cat under the cockroaches with your mouse, finger or arrow keys"></canvas>
+      </div>
+      <div class="controls">
+        <button id="sound" class="option" aria-pressed="true">Sound on</button>
+        <output id="score" aria-label="Stars earned">⭐ 0</output>
+        <button id="fullscreen" class="option">Full screen</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
