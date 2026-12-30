@@ -3,7 +3,9 @@
   const svg = cover || document.querySelector('#machine');
   const animals = [
     ['小橘猫','#ffbd66'], ['小兔子','#fffafa'], ['小熊','#e7a269'],
-    ['小青蛙','#9ce193'], ['小企鹅','#7baadc'], ['小猪','#ffaac1']
+    ['小青蛙','#9ce193'], ['小企鹅','#7baadc'], ['小猪','#ffaac1'],
+    ['熊猫','#fffdf1'], ['小狮子','#ffd064'], ['小鸡','#ffdf47'],
+    ['考拉','#adb9d2'], ['小狗','#f3bc80'], ['小象','#a3a3f9']
   ];
   const repeat = (n, draw) => Array.from({length:n}, (_, i) => draw(i)).join('');
   const pair = draw => [-1,1].map(s => `<g transform="scale(${s} 1)">${draw}</g>`).join('');
@@ -60,7 +62,6 @@
   function plushAt(i,x,y) { return `<g transform="translate(${x} ${y})">${plush(i)}</g>`; }
   const count = document.querySelector('#count');
   const sound = document.querySelector('#sound');
-  const again = document.querySelector('#again');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let muted = false, audio, busy, caught;
   function beep(freq, meow = false) {
@@ -94,7 +95,7 @@
     beep(640);
   };
   const drop = document.querySelector('#drop');
-  const colors = ['#ffad45','#fff6ed','#bc744b','#80d55f','#5397d7','#ff94ac'];
+  const colors = animals.map(([,color])=>color);
   function globe(id,color) {
     return `<radialGradient id="${id}" cx=".32" cy=".22" r=".82">
       <stop stop-color="white"/><stop offset=".23" stop-color="${color}" />
@@ -111,18 +112,29 @@
       ball(21,-18,12,12)+ball(21,-18,7,7,blush),
       ball(16,-17,12,12),
       '',
-      ball(24,-18,8,13,fur,42)+ball(25,-18,4,8,blush,42)
+      ball(24,-18,8,13,fur,42)+ball(25,-18,4,8,blush,42),
+      ball(22,-19,11,11,dark),
+      ball(20,-16,10,10,'url(#fur2)'),
+      ball(5,-24,5,10,'url(#fur0)',32),
+      ball(25,-13,14,15)+ball(25,-13,10,11,cream),
+      ball(27,-4,10,20,'url(#fur2)',-23),
+      ball(26,0,14,21)+ball(28,0,9,15,blush)
     ][i];
-    return ball(0,17,23,22)+ball(0,21,16,16,cream)+
+    return (i===7 ? repeat(12,k=>`<g transform="scale(1 .88) rotate(${30*k})">${ball(0,-26,12,12,'url(#fur2)')}</g>`):'')+
+      ball(0,17,23,22)+ball(0,21,16,16,cream)+
       pair(ball(22,19,8,12,fur,-26)+ball(15,32,11,9,fur)+ball(15,33,6,5,blush)+ear)+
       ball(0,0,32,24)+
       (i===4 ? pair(ball(10,3,16,17,cream,20)) : '')+
       (i===0 ? '<path d="M-8 -21v5 M0 -22v8 M8 -21v5" stroke="#bd5a22" stroke-width="4"/>' : '')+
-      (i===2 ? ball(0,8,12,10,cream):'')+
+      (i===6 ? pair(ball(14,0,9,11,'#3b3644',-32)):'')+
+      (i===10 ? ball(-14,-4,11,12,'url(#fur2)'):'')+
+      ([2,7,10].includes(i) ? ball(0,8,12,10,cream):'')+
       pair(ball(20,8,6,3.6,'#fb8690')+(i===3?ball(16,-16,9,9,cream):'')+
       ball(14,i===3?-15:0,4,5,dark)+ball(13,i===3?-17:-2,1.5,1.5,'white'))+
       (i===5 ? ball(0,8,11,8,blush)+pair(ball(4,8,1.7,3,dark)) :
-        i===4 ? ball(0,7,8,5,'url(#fur0)') :
+        i===9 ? ball(0,6,7,9,dark) :
+        i===11 ? '<path d="M0 6 Q-3 26 10 17" fill="none" stroke="#7773c2" stroke-width="10"/>'+ball(10,17,5,4,fur) :
+        i===4 || i===8 ? ball(0,7,8,5,'url(#fur0)') :
         '<path d="M-6 8 Q-3 13 0 8 Q3 13 6 8" fill="none" stroke="#592939" stroke-width="2"/>'+ball(0,5,3,2,dark));
   }
   // Floor coordinates are independent of the projected height of the claw.
@@ -170,7 +182,7 @@
     <path d="M10 450H390V563Q390 587 364 587H36Q10 587 10 563Z" fill="url(#console)"/>
     <path d="M13 451H387" stroke="url(#gold)" stroke-width="8"/>
     <text id="hint" x="130" y="491" font-size="19" fill="#fff6cf" text-anchor="middle">圈变绿就按！</text>
-    ${repeat(6,i=>`<circle cx="${50+i*60}" cy="544" r="27" fill="#102b43" stroke="url(#gold)" stroke-width="3"/>`)}
+    ${repeat(positions.length,i=>`<circle cx="${slotX(i)}" cy="${slotY(i)-60}" r="20" fill="#102b43" stroke="url(#gold)" stroke-width="2"/>`)}
     </g>
     <g id="toys"></g>
     <g id="guide" fill="none" stroke-width="4">
@@ -205,10 +217,13 @@
     {range:45, rate:1.29, phase:0}, {range:45, rate:.99, phase:1.2},
     null, {range:25, rate:2.05, phase:2}, {range:25, rate:2.05, phase:2}, null
   ];
-  const sizes = [1.12,.74,.94,.86,.84,1.06,.86,.94,.74,1.12];
-  const path = [[-132,.21],[-44,.21],[44,.21],[132,.21],
-    [132,.54],[44,.54],[-44,.54],[-132,.54],
+  const positions = [[-132,.21],[-44,.21],[44,.21],[132,.21],[-85,.54],[85,.54],
     [-132,.86],[-44,.86],[44,.86],[132,.86]];
+  const slotX = i=>38+i*36;
+  const slotY = i=>i%2 ? 624 : 591;
+  function updateScore() {
+    count.textContent = `⭐ ${caught} / ${positions.length}`;
+  }
   let walkTime;
   let toys, hand, guide, beam, lamp, wire, glint, lastTime, cursor, direction, pos, target;
   function set(node,transform) { node.setAttribute('transform',transform); }
@@ -216,19 +231,19 @@
   function start() {
     caught = 0;
     busy = false;
-    again.hidden = true;
     drop.hidden = false;
     drop.removeAttribute('aria-disabled');
-    count.textContent = '⭐ 0 / 6';
+    updateScore();
     svg.innerHTML = room();
     [hand,guide,beam,lamp,wire,glint] = ['hand','guide','beam','lamp','wire','glint'].map(id=>svg.querySelector('#'+id));
     walkTime = 0;
-    const order = [1,2,3,4,5,1,3,4];
+    const order = animals.map((_,i)=>i).slice(1);
     for(let i=order.length-1;i>0;i--) {
       const j = Math.floor(Math.random()*(i+1));
       [order[i],order[j]] = [order[j],order[i]];
     }
-    const positions = [...path.slice(0,4), [-85,.54],[85,.54], ...path.slice(8)];
+    const row = () => Math.random()<.5 ? [1.17,.7,.96,.89] : [.89,.96,.7,1.17];
+    const sizes = [...row(),...(Math.random()<.5 ? [.78,1.09] : [1.09,.78]),...row()];
     order.splice(4,0,0,0);
     toys = positions.map(([u,v],k)=>{
       const {x,y,s:depth} = project(u,v);
@@ -243,10 +258,10 @@
         base.lastElementChild.insertAdjacentHTML('afterbegin',
           '<path d="M14 27 Q42 32 37 8 Q34 -2 40 -7" fill="none" stroke="url(#fur0)" stroke-width="10"/>');
       }
-      return {u,v,i,base,x,y,s,home:u,runner:runners[k]};
+      return {u,v,i,base,x,y,s,home:u,runner:runners[k],stop:[0,1,2,3,5,4,6,7,8,9][k]};
     });
     walk(0);
-    cursor = .5;
+    cursor = {u:-132,v:.21,stop:0};
     direction = 1;
     aim();
   }
@@ -255,14 +270,31 @@
     glint.setAttribute('d',`M${x-1} 73V${y}`);
     place(hand,x,y,s);
   }
+  // Visit the remaining animals in winding row order, even if they move.
+  function advance(dt) {
+    let goal = toys.find(toy=>toy.stop===cursor.stop);
+    const distance = toy=>Math.hypot(toy.u-cursor.u,(toy.v-cursor.v)*355);
+    if (!goal || (toys.length>1 && distance(goal)<2)) {
+      const next = ()=>toys.filter(toy=>(toy.stop-cursor.stop)*direction>0)
+        .sort((a,b)=>direction*(a.stop-b.stop))[0];
+      goal = next();
+      if (!goal) {
+        direction *= -1;
+        goal = next();
+      }
+      cursor.stop = goal.stop;
+    }
+    const gap = distance(goal);
+    const speed = (reduced ? 68 : 105)*(gap>110 ? 1.8 : 1);
+    const t = Math.min(1,speed*dt/Math.max(.001,gap));
+    cursor.u += (goal.u-cursor.u)*t;
+    cursor.v += (goal.v-cursor.v)*t;
+  }
   function aim() {
-    const k = Math.min(path.length-2,Math.floor(cursor));
-    const t = cursor-k;
-    const u = path[k][0]*(1-t)+path[k+1][0]*t;
-    const v = path[k][1]*(1-t)+path[k+1][1]*t;
+    const {u,v} = cursor;
     pos = project(u,v);
     const {x,y,s} = pos;
-    target = toys.find(toy=>Math.hypot(toy.u-u,(toy.v-v)*355)<=29);
+    target = toys.find(toy=>Math.hypot(toy.u-u,(toy.v-v)*355)<=(toys.length<=3 ? 35 : 29));
     const color = target?'#54ff86':'#fffbea';
     lamp.setAttribute('fill',color);
     guide.setAttribute('stroke',color);
@@ -287,13 +319,9 @@
   function sweep(now) {
     const dt = Math.min(50,now-(lastTime ?? now))/1000;
     lastTime = now;
-    if (caught<6) walk(dt);
-    if (!busy && caught<6) {
-      cursor += direction*dt*(reduced ? .72:1.14);
-      if (cursor>=path.length-1 || cursor<=0) {
-        cursor=Math.max(0,Math.min(path.length-1,cursor));
-        direction *= -1;
-      }
+    if (toys.length) walk(dt);
+    if (!busy && toys.length) {
+      advance(dt);
       aim();
     }
     requestAnimationFrame(sweep);
@@ -310,8 +338,41 @@
       requestAnimationFrame(frame);
     });
   }
+  function collect(prize,i,x,y) {
+    const friend = document.createElementNS(svg.namespaceURI,'g');
+    friend.setAttribute('class','friend');
+    friend.setAttribute('role','button');
+    friend.setAttribute('tabindex','0');
+    friend.setAttribute('aria-label','摸摸'+animals[i][0]);
+    friend.innerHTML = `<circle cx="${x}" cy="${y}" r="23" fill="transparent"/>`;
+    friend.append(prize);
+    svg.append(friend);
+    function pet() {
+      beep(i===0 ? 570 : 510+i*36,i===0);
+      const heart = document.createElementNS(svg.namespaceURI,'path');
+      heart.setAttribute('d','M0 6C-23 -8 -7 -18 0 -10C7 -18 23 -8 0 6');
+      heart.setAttribute('fill','#ff517f');
+      heart.setAttribute('stroke','white');
+      heart.setAttribute('stroke-width','2');
+      heart.style.pointerEvents = 'none';
+      svg.append(heart);
+      tween(680,t=>{
+        place(heart,x,y-22-40*t,1);
+        heart.style.opacity = 1-t*t;
+        place(prize,x,y-7*Math.sin(t*Math.PI),.42+.1*Math.sin(t*Math.PI));
+      }).then(()=>heart.remove());
+    }
+    friend.onclick = pet;
+    friend.onkeydown = event=>{
+      if (event.key==='Enter' || event.code==='Space') {
+        event.stopPropagation();
+        event.preventDefault();
+        if (!event.repeat) pet();
+      }
+    };
+  }
   async function grab() {
-    if (busy || caught===6) return;
+    if (busy || !toys.length) return;
     busy = true;
     guide.style.display = beam.style.display = 'none';
     drop.setAttribute('aria-disabled','true');
@@ -358,7 +419,7 @@
       base.style.opacity = 1-t;
     });
     base.remove();
-    const slot = 50+60*caught;
+    const slot = slotX(caught), landing = slotY(caught);
     await tween(500,t=>{
       const a=x+(slot-x)*t, b=top+(295-top)*t, size=s+(1-s)*t;
       move(a,b,size);
@@ -367,38 +428,43 @@
     await tween(460,t=>{
       open(-18*Math.sin(t*Math.PI));
       move(slot+(x-slot)*t,295+(top-295)*t,1+(s-1)*t);
-      place(prize,slot,337+267*t*t,1-.46*t);
+      place(prize,slot,337+(landing-337)*t*t,1-.58*t);
     });
     caught++;
-    count.textContent = '⭐ '+caught+' / 6';
+    updateScore();
     beep(880);
     hint.textContent = i===0 ? '喵！抓到小猫啦！' : '抓到'+animals[i][0]+'啦！';
-    await tween(230,t=>place(prize,slot,604-9*Math.sin(t*Math.PI),.54));
-    if (caught<6) {
+    await tween(230,t=>place(prize,slot,landing-9*Math.sin(t*Math.PI),.42));
+    collect(prize,i,slot,landing);
+    if (toys.length) {
       guide.style.display = beam.style.display = '';
       aim();
-    }
-    if (caught===6) {
-      hint.textContent = '太棒啦！全部抓到了！';
+      if (toys.length===1) hint.textContent = '最后一只啦！';
+      else if (caught===2) hint.textContent = '摸摸下面的娃娃！';
+    } else {
+      hint.textContent = '全抓到啦！再来一轮';
+      hint.setAttribute('x','200');
       drop.hidden = true;
-      again.hidden = false;
-      again.focus({preventScroll:true});
       if (!reduced) {
         const sparks = document.createElementNS(svg.namespaceURI,'g');
         sparks.innerHTML = repeat(35,k=>`<g fill="${['#ffee75','#fb628e','#ffffff'][k%3]}" transform="translate(${28+k*83%345} ${-k*13%230})">${star}</g>`);
         svg.append(sparks);
+        sparks.style.pointerEvents = 'none';
         await tween(1350,t=>sparks.setAttribute('transform',`translate(0 ${850*t})`));
         sparks.remove();
       }
+      await new Promise(resolve=>setTimeout(resolve,reduced ? 1250 : 500));
+      start();
+      return;
     }
     drop.removeAttribute('aria-disabled');
     busy = false;
   }
   for (const control of [drop,svg]) {
     control.addEventListener('pointerdown',event=>{
-      if (event.button===0 && event.isPrimary) grab();
+      if (event.button===0 && event.isPrimary && !event.target.closest('.friend')) grab();
     });
-    control.addEventListener('click',event=>{ if(event.detail===0) grab(); });
+    control.addEventListener('click',event=>{ if(event.detail===0 && !event.target.closest('.friend')) grab(); });
   }
   document.addEventListener('keydown',event=>{
     if (event.code==='Space' && !event.target.closest('button,a')) {
@@ -407,6 +473,5 @@
     }
   });
   requestAnimationFrame(sweep);
-  again.onclick = start;
   start();
 })();
