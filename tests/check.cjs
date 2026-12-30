@@ -116,11 +116,20 @@ function checkRoom(slug) {
 // order always has a free item, even with all five tray slots full.
 context.save.room=slugs.indexOf('messy-library')
 const library=context.level()
-assert.equal(library.zones.length,1)
+assert.equal(library.zones.length,3)
 assert.equal(library.chapter,'困难')
 {
   const game=context.deal()
-  assert.equal(game.tiles.length,162)
+  assert.equal(game.tiles.length,167)
+  for(const zone of library.zones.keys()){
+    const room=game.tiles.filter(t=>t.zone===zone)
+    assert(room.length>=50&&room.length<=60)
+    assert(room.every(t=>t.size>=60))
+  }
+  for(const kind of [8,21,22,32]){
+    const items=game.tiles.filter(t=>t.kind===kind)
+    assert.equal(new Set(items.map(t=>t.image)).size,items.length)
+  }
   assert.equal(new Set(game.queue).size,library.orders.length)
   assert.deepEqual(context.deal(),game)
   const [phone,flash]=library.puzzles
@@ -140,6 +149,7 @@ assert.equal(library.chapter,'困难')
     assert(t.y>=t.size/2 && t.y<=library.height-t.size/2)
     assert(t.cover.length<=1)
     for(const j of t.cover){
+      assert.equal(game.tiles[j].zone,t.zone)
       assert(j<id)
       assert(!game.tiles[j].cover.length)
       assert(game.queue.indexOf(game.tiles[j].kind)<game.queue.indexOf(t.kind))

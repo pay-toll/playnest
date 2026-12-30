@@ -6,6 +6,19 @@ const chapters = new Map()
 const objects = art.flat().concat(food)
 const draw = id => svg(objects[id][1])
 
+const textbookSubjects = [
+  ['English', '#30558b'], ['Math', '#994231'], ['Science', '#255f54'],
+  ['History', '#644682'], ['Art', '#8d3956'], ['Music', '#3c5570']
+]
+function textbook(index) {
+  const [title, color] = textbookSubjects[index % textbookSubjects.length]
+  const size = title.length > 5 ? 17 : 22
+  return r(16,12,70,80,5,'#506285') + r(16,10,67,77,4,cream)
+    + r(13,5,69,76,4,color) + r(15,7,8,72,2,'#20203888',0)
+    + p('M25 7V79 M27 19H79 M27 62H79','none',1.6).replace('<path','<path stroke="#f3ce80"')
+    + '<text x="53" y="47" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="white" stroke="none" font-size="'+size+'" textLength="52" lengthAdjust="spacingAndGlyphs">'+title+'</text>'
+}
+
 function registerLevel(level) {
   const {id, slug, chapter} = level
   if (levels[id] || levels.some(entry => entry.slug === slug)) {

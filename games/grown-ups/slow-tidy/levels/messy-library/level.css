@@ -1,27 +1,24 @@
-[data-level="messy-library"] #pan{bottom:9%;top:28%}
 [data-level="messy-library"] #desk{border-radius:12px;outline:2px solid #804e35}
 [data-level="messy-library"] .item:not(.glow){filter:drop-shadow(1px 2px 1px #472e2085)}
 [data-level="messy-library"] .item.blocked{filter:brightness(.85) saturate(.87) drop-shadow(1px 2px 1px #45281e66)}
-[data-level="messy-library"] #msg{bottom:17%}
-@media(max-aspect-ratio:1/1){
-  [data-level="messy-library"] #pan{inset:28.7% 4px 16.7%}
+[data-pose="paper"] svg{transform:scaleY(.78) skewX(-10deg)}
+[data-pose="flat"] svg{transform:scaleY(.94)}
+[data-pose="upright"]:before{content:"";position:absolute;inset:80% 12% 1%;background:#5c3a2870;border-radius:50%;pointer-events:none}
+[data-level="messy-library"] #places.quests [data-zone]{display:flex}
+[data-level="messy-library"] #places.quests button{width:min(15.7%,140px);flex-direction:column;gap:2px}
+@media(orientation:portrait){
+  [data-level="messy-library"] #pan{inset:28.7% 4px 17%}
   [data-level="messy-library"] #tray{top:20%;height:8%;width:82%;left:9%}
   [data-level="messy-library"] #bins{height:min(11%,20vw);top:7%}
+  [data-level="messy-library"] #places{bottom:9%;height:7.8%}
+  [data-level="messy-library"] #msg{bottom:17%}
 }
-@media(orientation:landscape){
-  [data-level="messy-library"] #pan{inset:11% 0 9% 32vh}
-  [data-level="messy-library"] #bins{top:14%;left:calc(50% - 45vh);width:27vh;height:51%;flex-direction:column;align-items:center;gap:2vh}
-  [data-level="messy-library"] .bin{width:100%;height:15vh}
-  [data-level="messy-library"] .label{font-size:2.15vh}
-  [data-level="messy-library"] #tray{top:71%;left:calc(50% - 48vh);width:33vh;height:9%}
-}
-
-[data-pose="shelf"] svg{transform:skewY(-23deg) scaleX(.94)}
-[data-pose="paper"] svg{transform:scaleY(.75) skewX(-12deg)}
-[data-pose="flat"] svg{transform:scaleY(.9)}
-[data-pose="upright"]:before{content:"";position:absolute;inset:80% 12% 1%;background:#5c3a2870;border-radius:50%;pointer-events:none}
-[data-level="messy-library"] #places{bottom:9%;height:7.4%}
-@media(orientation:landscape){
-  [data-level="messy-library"] #places{left:calc(50% - 49vh);width:35vh;bottom:10%}
-  [data-level="messy-library"] #places button{flex-direction:column;font-size:1.8vh;gap:1px}
+@media(orientation:landscape) and (max-height:540px){
+  [data-level="messy-library"] #pan{inset:11% 1% 1% 54%}
+  [data-level="messy-library"] #bins{left:1%;width:52%;top:13%;height:22%}
+  [data-level="messy-library"] #tray{left:5%;width:44%;top:40%;height:17%}
+  [data-level="messy-library"] #places.quests{width:54%;height:18%;bottom:20%;gap:3px}
+  [data-level="messy-library"] footer{width:54%;height:18%;gap:5px}
+  [data-level="messy-library"] footer .pill{padding-inline:1vw}
+  [data-level="messy-library"] #msg{left:27%;bottom:19%}
 }

@@ -28,18 +28,6 @@
   const phone=dormItem('手机',95,r(23,4,54,92,9,navy)+r(27,9,46,80,6,'#eba5ad',1)+e(51,46,16,16,'#ffd9b9',0)+r(42,11,16,4,2,ink,0)+r(42,82,16,2,1,white,0))
   const headset=dormItem('耳机',115,p('M13 60Q9 6 50 7Q94 7 87 60H78Q80 17 50 17Q20 17 22 60Z',lilac)+[8,67].map(x=>r(x,48,25,40,10,pink)+r(x+7,52,11,31,4,cream,2)).join(''))
   const plug=dormItem('充电器',82,p('M32 62Q16 86 41 91Q85 99 88 73V28','none',5)+r(83,19,11,15,2,white,2)+r(23,6,7,20,2,navy)+r(43,6,7,20,2,navy)+r(12,21,51,48,7,white)+p('M40 29L27 48H37L32 60 48 41H38Z',yellow,1.7))
-  const subjects = [
-    ['English', '#30558b'], ['Math', '#994231'], ['Science', '#255f54'],
-    ['History', '#644682'], ['Art', '#8d3956'], ['Music', '#3c5570']
-  ]
-  function textbook(index) {
-    const [title, color] = subjects[index % subjects.length]
-    const size = title.length > 5 ? 17 : 22
-    return r(16,12,70,80,5,navy) + r(16,10,67,77,4,cream)
-      + r(13,5,69,76,4,color) + r(15,7,8,72,2,'#20203888',0)
-      + p('M25 7V79 M27 19H79 M27 62H79','none',1.6).replace('<path','<path stroke="#f3ce80"')
-      + '<text x="53" y="47" font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" fill="white" stroke="none" font-size="'+size+'" textLength="52" lengthAdjust="spacingAndGlyphs">'+title+'</text>'
-  }
   const book=dormItem('专业课本',117,textbook(0))
   const sheets=dormItem('讲义',101,r(12,11,68,82,3,cream)+r(20,5,68,82,3,white)+stripe(8,28,28,51,6,'#a99988')+r(35,15,34,5,1,navy,0)+r(24,3,9,17,4,pink,2))
   const pen=dormItem('荧光笔',79,r(34,14,32,80,5,'#eced90')+r(33,6,34,25,5,mint)+r(38,39,23,36,3,cream,1)+p('M42 50H58M42 57H58','none',2))
