@@ -1,0 +1,203 @@
+// Run with Node.js 20+ from any directory. No browser or dependencies needed.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const vm = require('node:vm')
+const root = path.resolve(__dirname, '..')
+const read = file => fs.readFileSync(path.join(root, file), 'utf8')
+const visited = new Set()
+
+// Resolve links with case sensitivity even on Windows (GitHub Pages is case sensitive).
+function visit(file) {
+  if (visited.has(file)) return
+  visited.add(file)
+  let folder = root
+  for (const part of file.split('/')) {
+    assert(fs.readdirSync(folder).includes(part), 'Missing or miscapitalized file ' + file)
+    folder = path.join(folder, part)
+  }
+  if (file.endsWith('.js')) new vm.Script(read(file), {filename:file})
+  if (!file.endsWith('.html')) return
+  for (const [, link] of read(file).matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(#|https?:|data:)/.test(link)) continue
+    visit(path.posix.join(path.posix.dirname(file), link.split(/[?#]/)[0]))
+  }
+}
+visit('index.html')
+visit('tools/covers.html')
+const controls = read('games/kids/js/controls.js')
+const audio = controls.match(/new URL\("([^"]+)", document.currentScript.src/)[1]
+for (const [,clip] of controls.matchAll(/new URL\("([^"]+)", audioRoot/g)) {
+  visit(path.posix.join('games/kids/js', audio, clip))
+}
+
+const tidy = 'games/grown-ups/slow-tidy/'
+const context = vm.createContext({save: {room: 0}})
+const scripts = [...read(tidy + 'index.html').matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1])
+for (const file of scripts) {
+  if (!/^(assets\/(items|food|furniture)|levels\/[^/]+\/level|js\/(levels|layout|rules|puzzles))\.js$/.test(file)) continue
+  vm.runInContext(read(tidy + file), context, {filename:file})
+}
+const {replayMoves, canFinishInOrder} = context
+const levels = vm.runInContext('levels', context)
+const slugs = Array.from(levels, level => level.slug)
+assert.deepEqual(slugs, ['desk','bedroom','living-room','kitchen','dorm','night-room','messy-library'])
+assert.equal(new Set(slugs).size, slugs.length)
+for (const [id,level] of levels.entries()) {
+  assert.match(level.slug, /^[a-z0-9-]+$/)
+  assert(visited.has(tidy + 'levels/' + level.slug + '/level.js'))
+  assert.equal(level.id, id)
+  context.save.room = id
+  for (const zone of level.zones.keys()) {
+    assert.match(level.backdrop(zone), /^<svg/)
+    if (!level.deal) assert.equal(level.anchors(zone).length, level.anchors(0).length)
+  }
+  const boxes=level.deal?context.deal().queue:context.orders(level.size)
+  for(const k of boxes){
+    assert(context.quota(k)>=4 && context.quota(k)<=6,level.slug+' '+context.label(k)+' '+context.quota(k))
+  }
+  if (level.deal) continue
+  const queue = context.orders(level.size)
+  assert.equal(new Set(queue).size, level.size)
+  for (const kind of queue) {
+    assert(context.quota(kind) > 0)
+    for (const key of context.variantsFor(kind)) {
+      assert(context.lengthOf(key) > 0, level.slug + ' invalid item ' + key)
+    }
+  }
+}
+const quota=context.quota
+
+// A magnet only takes exposed items and rewinds as one turn.
+const batch = {queue:[0], tiles:[[],[],[0],[]].map(cover=>({kind:0,zone:0,cover})),moves:[]}
+const exposed = replayMoves(batch,[],()=>4)
+batch.moves = context.magnetTargets(batch,exposed,1,()=>4)
+assert.deepEqual([...batch.moves],[1,0,3])
+batch.batches = [{start:0,count:3}]
+context.rewind(batch,context.previousTurn(batch,3))
+assert.equal(batch.moves.length,0)
+assert.equal(batch.batches.length,0)
+
+// Check every subset, including states where force removed a covered item.
+// A full tray is safe if a reachable item can still enter one of the open bins.
+function checkRoom(slug) {
+  context.save.room=slugs.indexOf(slug)
+  const level=context.level(), game=context.deal()
+  const {tiles,queue}=game
+  const bins=queue.map(k=>tiles.reduce((mask,t,i)=>t.kind===k ? mask | (1<<i) : mask,0))
+  const prerequisites=tiles.map(t=>t.cover.reduce((mask,i)=>mask | (1<<i),0))
+  for (const lock of level.puzzles) {
+    assert(lock.ids.every(id=>tiles[id]?.zone===0))
+    assert(['bag','magnet','force'].includes(lock.tool))
+  }
+  for (const t of tiles)assert(t.size>0 && vm.runInContext('objects['+t.image+'][1]',context))
+  for(const k of queue)assert.equal(tiles.filter(t=>t.kind===k).length,quota(k))
+  const all=(1<<tiles.length)-1
+  for(let taken=0;taken<all;taken++){
+    let active=0,n=0
+    for(const mask of bins)if((mask&~taken)!==0){
+      active |= mask
+      if(++n===3)break
+    }
+    let free=0
+    for(let i=0;i<tiles.length;i++){
+      if(!(taken & (1<<i)) && !(prerequisites[i]&~taken))free|=1<<i
+    }
+    if(free&active)continue
+    assert(free,slug+' cyclic dependency '+taken)
+    // No open bin can be reached. Check whether we can free one by staging.
+    const ids=tiles.map((_,i)=>i).filter(i=>taken&(1<<i))
+    const board=replayMoves(game,ids,quota)
+    assert(board.held.length<5,slug+' stuck '+taken)
+  }
+  return game
+}
+// A library shelf has two layers at most. The earliest unfinished
+// order always has a free item, even with all five tray slots full.
+context.save.room=slugs.indexOf('messy-library')
+const library=context.level()
+assert.equal(library.zones.length,1)
+assert.equal(library.chapter,'困难')
+{
+  const game=context.deal()
+  assert.equal(game.tiles.length,162)
+  assert.equal(new Set(game.queue).size,library.orders.length)
+  assert.deepEqual(context.deal(),game)
+  const [phone,flash]=library.puzzles
+  const trio=[phone.ids[0],phone.ids[1],flash.ids[1]]
+  assert.deepEqual(Array.from(trio,id=>game.tiles[id].image),[52,78,79])
+  assert(trio.every(id=>!game.tiles[id].cover.length))
+  assert.equal(phone.ids[1],flash.ids[0])
+  for(const order of [trio,[...trio].reverse()]){
+    assert(context.ready(phone,order)&&context.ready(flash,order))
+    assert(canFinishInOrder(game,order,quota))
+  }
+  assert(!context.ready(phone,[trio[0],0,trio[1]]))
+  const route=[]
+  for(const [id,t] of game.tiles.entries()){
+    assert(vm.runInContext('objects['+t.image+'][1]',context))
+    assert(t.x>=t.size/2 && t.x<=600-t.size/2)
+    assert(t.y>=t.size/2 && t.y<=library.height-t.size/2)
+    assert(t.cover.length<=1)
+    for(const j of t.cover){
+      assert(j<id)
+      assert(!game.tiles[j].cover.length)
+      assert(game.queue.indexOf(game.tiles[j].kind)<game.queue.indexOf(t.kind))
+    }
+    if(t.pose==="upright")assert.equal(t.angle,0)
+    route.push(id)
+  }
+  assert(canFinishInOrder(game,[],quota))
+  const end=replayMoves(game,route,quota)
+  assert.equal(end.held.length,0)
+  assert.equal(end.tops.length,0)
+  assert(game.queue.every(k=>end.counts[k]===quota(k)))
+}
+
+const night=checkRoom('night-room')
+assert.equal(context.capacity(night),5)
+const locks=context.level().puzzles
+assert.equal(locks.length,2)
+assert.equal(night.tiles.filter(t=>t.image===78).length,1)
+assert(locks.every(lock=>lock.ids.includes(4)))
+assert.notEqual(night.tiles[4].kind,night.tiles[6].kind)
+for(const id of [0,4,6])assert(night.queue.slice(0,3).includes(night.tiles[id].kind))
+for(const id of [4,6]){
+  const board=replayMoves(night,[id],quota)
+  assert.equal(board.counts[night.tiles[id].kind],1)
+  assert.equal(board.counts[night.tiles[id===4?6:4].kind],0)
+}
+for(const [moves,phone,torch] of [
+  [[],false,false],[[4],false,false],[[0],false,false],[[6],false,false],
+  [[0,4,6],true,true],[[6,4,0],true,true],
+  [[0,6,4],false,true],[[6,0,4],true,false],
+  [[4,0,6],true,false],[[4,6,0],false,true],
+  [[0,1,4,5,6],false,false],[[4,1,0,6],false,false],
+  [[6,4,0,3,5],true,true]
+]){
+  assert.equal(context.ready(locks[0],moves),phone)
+  assert.equal(context.ready(locks[1],moves),torch)
+}
+night.moves=[0,4,6]
+context.rewind(night,2)
+assert(context.ready(locks[0],night.moves))
+assert(!context.ready(locks[1],night.moves))
+
+night.used={bag:2,force:4};night.rewards={bag:1,force:3}
+night.moves=[4,5,6,16]
+assert.equal(context.capacity(night),7)
+context.rewind(night,3)
+assert(!night.used.force && night.rewards.force===3)
+context.rewind(night,1)
+assert.equal(context.capacity(night),5)
+assert(!night.rewards.force)
+
+// A later box change cannot rescue a route that already overflowed the tray.
+const room = kinds => ({queue:[0,1,2,3],tiles:kinds.map(kind=>({kind,cover:[]}))})
+assert(!canFinishInOrder(room([3,3,3,3,3,3,0]), [], k=>k===3?6:1))
+const events = []
+const result = replayMoves(room([3,0]), [0,1], ()=>1, events)
+assert.equal(events[0].items[0], 0)
+assert.equal(result.held.length, 0)
+assert.equal(result.counts[3], 1)
+console.log('OK - ' + visited.size + ' linked files, exploration, replay, tools, tray and puzzle subsets')

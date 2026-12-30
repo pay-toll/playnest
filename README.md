@@ -1,0 +1,24 @@
+# PlayNest
+
+家庭小游戏网站，直接打开根目录的 [index.html](index.html) 即可试玩。
+
+## 项目结构
+
+- `shared/` — 公共 CSS 和 JavaScript
+- `assets/` — 封面图片、插画和音频
+- `games/kids/` — 儿童游戏
+- `games/grown-ups/` — 大朋友专区
+  - `slow-tidy/` — 慢慢收
+    - `assets/` — 游戏美术资源
+    - `css/` — 界面样式
+    - `js/` — 公共游戏逻辑
+    - `levels/` — 每关一个目录，入口为 `level.js`
+      - `desk/` — 午后书桌
+      - `bedroom/` — 温馨卧室
+      - `living-room/` — 周末客厅
+      - `kitchen/` — 暖阳厨房
+      - `dorm/` — 女生大学宿舍
+      - `messy-library/` — 杂乱的图书馆
+      - `night-room/` — 晚安卧室
+- `tools/` — 资源工具
+- `tests/` — 自动化检查

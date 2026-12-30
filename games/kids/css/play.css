@@ -1,0 +1,47 @@
+#field.patrol {
+  background: linear-gradient(#6051ae, #9783dc 60%, #f6bace);
+  touch-action: none;
+}
+.patrol canvas { cursor: crosshair; }
+#score { min-width: 68px; text-align: center; font-size: 1.3rem; font-weight: bold; }
+#field {
+  position: relative; height: clamp(310px, 60svh, 590px); border-radius: 18px; overflow: hidden;
+  background: radial-gradient(#f5be66 10%, transparent 11%) 0 0 / 72px 72px #ffdf9b;
+  touch-action: manipulation; user-select: none; container-type: size;
+}
+#field.hamster {
+  background: radial-gradient(#a9da83 5%, transparent 6%) 0 0 / 39px 39px #93cc77;
+}
+.hole {
+  position: absolute; width: min(26%, 180px); height: 10%; transform: translate(-50%, -50%);
+  border-radius: 50%; background: #624436; box-shadow: inset 0 9px #453328, 0 6px #c4e588;
+}
+#target {
+  cursor: pointer; position: absolute; padding: 0; border: 0; background: transparent; z-index: 1;
+  width: min(30%, 33cqh, 152px); aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; touch-action: manipulation;
+}
+.mouse #target { transition: left 1.5s ease-in-out, top 1.5s ease-in-out; }
+.hamster #target { transform: translate(-50%, -81%); }
+.hamster, .hamster #target { cursor: none; }
+.hammer {
+  position: absolute; pointer-events: none; z-index: 3;
+  font-size: min(3cqw, 3.8cqh, 18px);
+  width: 4.5em; height: .95em; margin-top: -1.55em;
+  background: #ffca54; border: .16em solid #69352d; border-radius: 1em;
+  transform-origin: 90% 50%; rotate: 38deg;
+}
+.hammer::after {
+  content: ""; position: absolute; left: -1.25em; top: -1.18em;
+  width: 2em; height: 2.65em; border: .16em solid #69352d; border-radius: .55em;
+  background: linear-gradient(#ff9173 18%, #e34d40 18% 79%, #b83139 79%);
+  box-shadow: inset .3em 0 #ffffff40;
+}
+.star {
+  position: absolute; pointer-events: none; z-index: 2; font-size: 2.5rem;
+  animation: rise .65s ease-out forwards;
+}
+@keyframes rise {
+  from { transform: translate(-50%,-50%) scale(.6); }
+  to { transform: translate(-50%,-140%) scale(1.4); opacity: 0; }
+}

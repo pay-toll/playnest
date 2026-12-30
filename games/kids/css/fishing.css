@@ -1,0 +1,30 @@
+.total { display: flex; align-items: center; gap: 8px; flex: none; padding: 9px 15px; border-radius: 14px; background: #f2e8d2; font-size: .9rem; }
+.total > span { font-size: 1.4rem; }
+.total strong { font-size: 1.25rem; }
+.lake { position: relative; display: block; width: 100%; height: clamp(355px, 54vh, 540px); padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #166775; cursor: crosshair; touch-action: manipulation; }
+.notice { position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); border-radius: 99px; padding: 7px 16px; background: #143f49; color: #fffae9; font-size: .91rem; font-weight: 700; pointer-events: none; }
+.cast { cursor: pointer; min-width: 168px; min-height: 51px; border: 1px solid #d49238; border-radius: 14px; background: #ffc86a; box-shadow: 0 4px 0 #cb8b3a; font-size: 1.1rem; font-weight: 800; touch-action: manipulation; }
+.cast:hover { background: #ffd486; }
+.cast:active { transform: translateY(2px); box-shadow: 0 2px 0 #cb8b3a; }
+.cast[aria-disabled="true"] { cursor: default; background: #f9dfae; }
+.shortcut { display: block; text-align: center; padding: 6px 0; font-size: .85rem; color: #48655d; }
+.expanded .shortcut { display: none; }
+kbd { font: inherit; border: 1px solid #decfb4; border-radius: 5px; padding: 2px 5px; }
+.collection { margin-top: 19px; }
+h2 { font: bold 1.45rem Georgia, serif; }
+.collection ul { padding: 0; margin: 8px 0 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.fish-card { display: flex; align-items: center; gap: 7px; padding: 5px 9px 5px 4px; border: 1px solid #e5d9c2; border-radius: 12px; background: #fffaf0; }
+.fish-card canvas { width: 43px; height: 32px; flex: none; }
+.fish-card strong, .fish-card small { display: block; }
+.fish-card strong { font-size: .88rem; }
+.fish-card small { color: #48655d; font-size: .72rem; }
+.fish-card output { margin-left: auto; font-size: .9rem; font-weight: 800; }
+@media (max-width: 600px) {
+  .cast { min-width: 0; flex: 1; font-size: 1rem; }
+  .total { padding: 6px 8px; gap: 3px; white-space: nowrap; }
+  .total > span { font-size: 1rem; }
+  .collection ul { grid-template-columns: repeat(2, 1fr); }
+}
+@media (hover: none) {
+  .shortcut { display: none; }
+}

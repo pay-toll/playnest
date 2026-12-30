@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>PlayNest cover export</title>
+<h1>PlayNest covers</h1>
+<p>Save each image to assets/images/covers after editing the artwork.</p>
+<script src="../assets/art/kids.js"></script>
+<script src="../games/grown-ups/slow-tidy/assets/items.js"></script>
+<script>
+function download(name, src) {
+  const link = document.createElement('a')
+  link.download = name
+  link.href = src
+  const image = new Image(240)
+  image.alt = name
+  image.src = src
+  link.append(image)
+  document.body.append(link)
+}
+for (const animal of ['fish','mouse','hamster','roach']) {
+  const canvas = document.createElement('canvas')
+  canvas.width = 720
+  canvas.height = 560
+  illustrate(canvas, animal, true)
+  download(animal + '.webp', canvas.toDataURL('image/webp', 0.94))
+}
+{
+  const items = [0,12,1].map(i => art.flat()[i][1])
+  const box = e(180,231,118,13,'#66402224',0)
+    + r(75,113,210,110,17,tan,4)
+    + g('translate(62 57) rotate(-18 50 50)', items[0])
+    + g('translate(192 53) rotate(22 50 50)', items[2])
+    + g('translate(112 22) scale(1.36)', items[1])
+    + r(75,134,210,95,16,'#74bba5',4)
+    + r(66,120,228,27,9,'#9dddc4',4)
+    + r(142,166,76,36,7,cream)
+    + g('translate(161 165) scale(.38)',star)
+    + g('translate(28 37) scale(.35)',star)
+    + g('translate(277 83) scale(.43)',star)
+  download('slow-tidy.svg', 'data:image/svg+xml,' + encodeURIComponent(svg(box,'0 0 360 280')))
+}
+</script>
+</html>

@@ -4,12 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlayNest · 玩乐小窝</title>
-  <link rel="stylesheet" href="games/kids/style.css">
-  <link rel="stylesheet" href="games/kids/play.css">
-  <link rel="stylesheet" href="shelf.css">
-  <script defer src="games/kids/art.js"></script>
-  <script defer src="games/grown-ups/slow-tidy/art.js"></script>
-  <script defer src="covers.js"></script>
+  <link rel="stylesheet" href="shared/css/base.css">
+  <link rel="stylesheet" href="shared/css/shelf.css">
 </head>
 <body class="home">
   <main class="shelf landing">
@@ -17,11 +13,11 @@
     <p>玩乐小窝 · 今天谁来玩？</p>
     <nav aria-label="选择专区">
       <a href="games/kids/index.html">
-        <canvas data-art="hamster" width="720" height="560" aria-hidden="true"></canvas>
+        <img src="assets/images/covers/hamster.webp" width="720" height="560" alt="">
         <div><h2>小朋友专区</h2><p>钓小鱼、找仓鼠、追老鼠</p></div>
       </a>
       <a href="games/grown-ups/index.html">
-        <span class="cover" data-items="0 12 1"></span>
+        <img class="cover" src="assets/images/covers/slow-tidy.svg" width="360" height="280" alt="">
         <div><h2>大朋友专区</h2><p>放松一下，把房间慢慢收好</p></div>
       </a>
     </nav>

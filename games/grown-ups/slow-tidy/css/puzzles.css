@@ -1,0 +1,21 @@
+#tray.expanded .slot{width:13%;padding:1px}
+#places.quests [data-zone]{display:none}
+#places.quests button{min-width:0;width:min(29%,140px);padding:0 3px;white-space:nowrap}
+#places.quests button.available{background:#bce6c6;box-shadow:0 3px #639779;border-color:#438165;color:#25543d}
+#places.quests #tools{background:#ffda81}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.keypad button{background:#ffe1ad;border:2px solid #865334;border-radius:12px;min-height:42px;font-size:19px}
+.digits,.phone-screen{display:block;margin:8px auto;font-size:20px}
+.phone-screen{background:#255356;color:#bfffdc;padding:4px;border-radius:10px}
+@media(max-aspect-ratio:1/1){
+ #places.quests button{font-size:clamp(10px,3vw,15px);width:29%;gap:2px}
+ #places.quests #tools small{font-size:2.65vw}
+ #msg{font-size:min(3.5vw,15px);max-width:95%;white-space:normal;width:max-content}
+}
+
+#places.quests button.available small{background:#fff8df88}
+
+@media(max-height:700px) and (orientation:portrait){
+  .brand svg{height:20px;width:20px}
+  #bins{top:9%;height:10.5%}
+}

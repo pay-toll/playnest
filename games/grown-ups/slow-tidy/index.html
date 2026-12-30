@@ -1,58 +1,34 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>慢慢收 · 悠闲收纳</title>
-<style>
-*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
-body{margin:0;color:#634332;font: bold 16px "Microsoft YaHei",sans-serif;background:#f9d9b1;overflow:hidden}
-main{position:relative;height:100dvh;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#fff6d959,transparent 60%,#dc824c21)}
-#wood{position:absolute;inset:0;z-index:-3}
-button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px solid #428c81}
-svg{width:100%;height:100%;display:block;overflow:visible}
-header,nav,.controls,.brand,footer,.label,dialog section{display:flex;align-items:center;justify-content:center}
-header{height:13%;justify-content:space-between;padding:0 4%;position:relative;z-index:2}
-.brand{font-size:clamp(24px,2.5vw,42px);letter-spacing:2px;font-weight:1000;text-shadow:0 3px #fff5db;transform:rotate(-4deg)}
-.brand svg{width:1.65em;height:1.65em;margin-right:.15em}
-nav,.controls button,.pill,.action{border:2px solid #80563e;background:#fff8e5;box-shadow:inset 0 -4px #f5deb9,0 4px #90532c35;border-radius:50px}
-nav{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(18px,1.55vw,26px);gap:1vw;white-space:nowrap}
-nav button,.controls button{display:grid;place-items:center;width:clamp(42px,6.1vh,64px);aspect-ratio:1}
-nav svg,.controls svg{width:55%;height:55%}
-.controls{gap:1vw}
-button:hover{filter:brightness(1.04)}
-button:active{translate:0 2px}
-
-.item{position:absolute;width:min(13.7%,20vh);aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--a));pointer-events:none;filter:drop-shadow(1px 5px 0 #8b47283b) drop-shadow(0 4px 3px #8b47281f);cursor:grab;transition:filter .16s}
-.item svg *:not(g){pointer-events:visiblePainted}
-.item[inert] *{pointer-events:none!important}.item:hover,.item:focus-visible,.lift{filter:drop-shadow(0 0 3px white) drop-shadow(0 8px 5px #87513155);scale:1.04;transform-origin:0 0}
-.item.lift{cursor:grabbing;z-index:50}
-#bins{position:absolute;bottom:9.5%;height:23%;width:100%;display:flex;justify-content:center;gap:min(4vw,7vh)}
-.bin{position:relative;height:100%;width:min(26%,35vh);transition:transform .2s;filter:drop-shadow(0 7px 0 #96563335)}
-.bin:hover,.target{transform:translateY(-5px)}
-.label{position:absolute;top:44%;height:37%;width:62%;left:19%;background:#fff9e9;border:2px solid #77503d;border-radius:12px;box-shadow:0 3px #70422f30;font-size:min(2vw,3.3vh);gap:.4em}
-.count{font-size:.72em;color:#89634e;letter-spacing:1px}
-footer{position:absolute;bottom:1%;height:7.5%;width:100%;gap:1em}
-.pill{padding:.47em 1.15em;display:flex;align-items:center;gap:.45em;font-size:clamp(13px,1.8vh,18px);border-width:1.5px}
-.pill svg{width:1.35em;height:1.35em}
-#msg{position:absolute;bottom:33.5%;left:50%;transform:translateX(-50%);background:#634332eb;color:white;padding:.55em 1em;border-radius:22px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:55}
-#plant,#cloth{position:absolute;pointer-events:none;z-index:-1}
-#plant{left:-6vw;top:15%;width:min(18vw,28vh);filter:drop-shadow(5px 10px 3px #98644142)}
-#cloth{width:27vw;height:47%;right:-20%;top:9%;transform:rotate(23deg);border-radius:24px;background:repeating-linear-gradient(90deg,#e2877940 0 19px,transparent 19px 38px),repeating-linear-gradient(#e2877940 0 19px,transparent 19px 38px),#fff3d9;box-shadow:0 6px 5px #8b472837;outline:2px dashed #fff7e3;outline-offset:-10px}
-dialog{border:3px solid #79523c;border-radius:28px;background:#fff8e6;text-align:center;color:inherit;padding:24px;width:min(90vw,400px);box-shadow:0 7px #c98f60}
-dialog::backdrop{background:#53361c52;backdrop-filter:blur(3px)}
-dialog svg{height:80px}dialog p{line-height:1.9;font-weight:500;margin:12px 0 22px}
-.action{padding:10px 20px;margin:5px}.primary{background:#a6dabc;box-shadow:inset 0 -4px #81bc9b,0 4px #90532c35}
-@media(max-aspect-ratio: 1/1){
-header{align-items:flex-start;padding-top:1.5vh;height:16%}
-nav{top:9vh;font-size:17px;gap:10px}
-.controls{gap:7px}.controls button,nav button{width:37px}
-.item{width:min(24%,13vh)}
-#plant{top:6%}#cloth{top:15%;height:30%}
-#bins{height:min(16%,26vw);bottom:10%;gap:1.3vw}.bin{width:31%}
-.label{font-size:4vw;width:78%;left:11%;height:42%;border-radius:7px;border-width:1.5px;gap:.25em}
-#msg{bottom:26%}
-}
-@media(max-height:510px) and (orientation:landscape){.brand{font-size:20px}.controls button,nav button{width:34px}.pill{padding:2px 12px;font-size:12px}.label{border-radius:6px;border-width:1px}}
-</style><link rel="stylesheet" href="layers.css"></head>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/library.css">
+<link rel="stylesheet" href="css/catalog.css">
+<link rel="stylesheet" href="css/puzzles.css">
+<link rel="stylesheet" href="levels/messy-library/level.css">
+<script defer src="assets/items.js"></script>
+<script defer src="assets/food.js"></script>
+<script defer src="assets/furniture.js"></script>
+<script defer src="js/state.js"></script>
+<script defer src="js/levels.js"></script>
+<script defer src="levels/desk/level.js"></script>
+<script defer src="levels/bedroom/level.js"></script>
+<script defer src="levels/living-room/level.js"></script>
+<script defer src="levels/kitchen/level.js"></script>
+<script defer src="levels/dorm/level.js"></script>
+<script defer src="js/puzzles.js"></script>
+<script defer src="levels/night-room/level.js"></script>
+<script defer src="levels/messy-library/level.js"></script>
+<script defer src="js/rules.js"></script>
+<script defer src="js/layout.js"></script>
+<script defer src="assets/interface.js"></script>
+<script defer src="js/board.js"></script>
+<script defer src="js/catalog.js"></script>
+<script defer src="js/navigation.js"></script>
+<script defer src="js/game.js"></script>
+</head>
 <body>
 <section id="library" aria-label="关卡目录">
  <div class="shelfTop"><a href="../index.html">‹ 大朋友专区</a><span id="playMode"></span></div>
@@ -60,27 +36,31 @@ nav{top:9vh;font-size:17px;gap:10px}
  <div id="chapters"></div>
 </section>
 <main hidden>
-<div id="wood"></div><div id="plant"></div><div id="cloth"></div>
-<header><a class="brand" href="#library" aria-label="返回关卡目录" title="返回关卡目录" style="color:inherit;text-decoration:none">选关</a><nav><button id="prev" aria-label="上一个场景"></button><span id="title"></span><button id="next" aria-label="下一个场景"></button></nav>
-<div class="controls"><button id="sound" aria-label="音效"></button><button id="reset" title="重新摆放" aria-label="重新摆放"></button><button id="help" aria-label="玩法说明"></button></div></header>
+<div id="wood"></div>
+<header><a class="brand" href="#library" aria-label="返回关卡目录" title="返回关卡目录">选关</a><nav><button id="prev" aria-label="上一个场景"></button><span id="title"></span><button id="next" aria-label="下一个场景"></button></nav>
+<div class="controls"><button id="sound" aria-label="音效"></button><button id="reset" title="重新开始" aria-label="重新开始"></button><button id="help" aria-label="玩法说明"></button></div></header>
 <div id="pan"><div id="desk"></div></div><div id="tray"></div><div id="bins"></div><div id="msg" role="status"></div>
 <div id="places" role="group" aria-label="切换区域"></div>
 <footer>
- <button class="pill" id="overview">全景</button>
  <button class="pill" id="catalog">图鉴</button>
  <button class="pill" id="undo">撤回</button>
  <button class="pill" id="hint">提示</button>
  <button class="pill" id="mode" title="难度设置">普通</button>
 </footer>
 <dialog><div id="badge"></div><h2></h2><p></p><section></section></dialog>
-<dialog id="map" aria-labelledby="mapTitle">
- <div class="mapHead"><h2 id="mapTitle"></h2><button class="pill" id="closeMap">返回</button></div>
- <div id="previews"></div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="guideTop">
+    <h2 id="guideTitle">物品图鉴</h2>
+    <button id="guideClose" aria-label="关闭图鉴">×</button>
+  </div>
+  <div class="guideFilters">
+    <button data-filter="all">全部</button>
+    <button data-filter="active">当前可入箱</button>
+    <select id="guideGroup" aria-label="按大类筛选"></select>
+  </div>
+  <div id="guideList" tabindex="0"></div>
+  <div class="guideTip">在场景里长按物品，直接查看名称和收纳箱</div>
 </dialog>
-</main><script src="art.js"></script><script src="kitchen.js"></script><script src="dorm.js"></script><script src="explore.js"></script><script src="game.js"></script></body></html>
-
-
-
-
-
-
+</main>
+</body>
+</html>

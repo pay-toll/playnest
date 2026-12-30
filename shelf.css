@@ -1,9 +1,0 @@
-.landing { max-width: 800px }
-.landing nav { grid-template-columns: repeat(2,minmax(0,1fr)) }
-.tidy nav { grid-template-columns: minmax(0, 360px); justify-content: center }
-.cover { display:block; background:#ffda97; border-radius:20px; overflow:hidden }
-.cover svg { display:block; width:100% }
-@media(max-width:760px){
-  .shelf nav { grid-template-columns:1fr }
-  .cover { width:37%; border-radius:16px; aspect-ratio:1; display:grid; align-items:center }
-}

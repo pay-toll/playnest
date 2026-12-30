@@ -1,0 +1,32 @@
+#guide{width:min(94vw,610px);max-height:88dvh;padding:0;overflow:hidden;text-align:left;border-radius:22px}
+#guide[open]{display:flex;flex-direction:column}
+.guideTop,.guideFilters,#guideList h3{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.guideTop{padding:10px 14px 5px 18px}
+.guideTop h2{font-size:20px;margin:0}
+#guideClose{font-size:23px;background:#f4e3c9;border-radius:50%;width:36px;height:36px}
+.guideFilters{padding:5px 12px 12px;border-bottom:1px solid #e9cba6}
+.guideFilters>*{color:inherit;font:inherit;font-size:clamp(12px,3.6vw,15px);min-height:38px;flex:auto;border:1px solid #dbb58d;background:#fff9ec;border-radius:14px;text-align:center;white-space:nowrap}
+.guideFilters button[aria-pressed=true]{background:#386f60;color:white;border-color:#386f60}
+#guideList{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 12px 12px;background:#faedda}
+#guideList h3{font-size:15px;margin:13px 2px 8px}
+#guideList h3 small{font-size:12px;color:#805a41;font-weight:500}
+.guideGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.guideCard{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 1px 8px;border:1px solid #e6c6a0;border-radius:13px;background:#fffbf2;gap:2px;font-size:clamp(12px,3.5vw,15px)}
+.guideArt{height:clamp(46px,14vw,70px);aspect-ratio:1}
+.guideArt svg{height:100%;filter:drop-shadow(0 2px 1px #69371230)}
+.guideCard span{font-size:.94em;background:#f6e2c4;border-radius:8px;padding:2px 6px}
+.guideCard small{font-size:11px;color:#815d44}
+.guideCard.accepting{background:#f3fbef;border-color:#75a58d}
+.guideCard.accepting span{background:#d1ecd9;color:#205c48}
+.guideCard.accepting small,.guideCard.packed small{color:#28634f}
+.guideTip{text-align:center;font-size:clamp(11px,3vw,14px);padding:12px 6px;color:#78533a}
+#pan .item{-webkit-touch-callout:none}
+.identify{display:flex;align-items:center;gap:9px;text-align:left;white-space:nowrap}
+.identify svg{width:42px;height:42px}
+.identify small{display:block;margin-top:3px;color:#ffdfaa}
+@media(min-width:520px){.guideGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-height:460px){
+ .guideTip,.guideTop h2{display:none}
+ .guideTop{position:absolute;right:0;top:0;padding:7px}
+ .guideFilters{padding:6px 52px 6px 8px}
+}

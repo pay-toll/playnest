@@ -1,0 +1,33 @@
+/* Level shelf */
+#library{height:100dvh;overflow:auto;padding:clamp(16px,4vh,44px) 4vw 48px;background:radial-gradient(#b6855624 1px,transparent 1.4px) 0 0/19px 19px,linear-gradient(145deg,#fff6df,#f8d6ad)}
+.shelfTop,#chapters{max-width:880px;margin:auto}
+.shelfTop{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.shelfTop a{color:inherit;text-decoration:none;background:#fff9e8;border:2px solid #86553a;border-radius:30px;padding:8px 16px;box-shadow:0 3px #ca9267}
+#library h1{text-align:center;font-size:clamp(36px,6vh,62px);margin:12px 0 0;letter-spacing:.12em;text-shadow:0 4px #fff7dd;transform:rotate(-3deg)}
+#library p{text-align:center;margin:10px 0 26px;color:#966141}
+#chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px}
+#chapters section{--accent:#39846a}
+#chapters section:nth-child(2){--accent:#b57221}
+#chapters section:nth-child(3){--accent:#bb5644}
+#chapters section:nth-child(4){--accent:#756099}
+#chapters h2{display:flex;align-items:center;gap:10px;font-size:18px;margin:0 0 12px;color:var(--accent)}
+#chapters h2:before{content:'';width:12px;height:12px;border-radius:50%;background:currentColor}
+#chapters h2:after{content:'';flex:1;border-top:2px dashed #bd845d66}
+#chapters a{color:inherit;text-decoration:none;display:flex;width:100%;text-align:left;gap:16px;align-items:center;background:#fffbef;border:2px solid #95613f;border-radius:22px;padding:8px 17px 8px 8px;box-shadow:0 5px #d19669;transition:transform .16s}
+#chapters a+a{margin-top:14px}
+#chapters a:hover{transform:translateY(-3px)}
+#chapters span{width:clamp(70px,11vh,112px);aspect-ratio:1.14;border-radius:15px;flex-shrink:0}
+#chapters strong{font-size:clamp(17px,2.3vh,22px)}
+#chapters small{display:block;font-size:13px;color:#84624b;margin-top:6px;font-weight:500}
+#chapters b{margin-left:auto;font-size:27px;color:var(--accent)}
+@media(max-width:740px){
+ #library{padding-block:16px 24px}
+ #chapters{grid-template-columns:1fr;gap:16px}
+ #chapters h2{margin-bottom:8px;font-size:16px}
+ #chapters a+a{margin-top:10px}
+ #chapters a{gap:10px}
+ #chapters span{width:60px}
+ #chapters small{font-size:12px}
+ #library h1{font-size:32px;margin-top:2px}
+ #library p{margin:5px 0 14px}
+}

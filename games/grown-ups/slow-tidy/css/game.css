@@ -1,0 +1,36 @@
+*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#634332;font: bold 16px "Microsoft YaHei",sans-serif;background:#f9d9b1;overflow:hidden}
+main{position:relative;height:100dvh;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,#fff6d959,transparent 60%,#dc824c21)}
+#wood{position:absolute;inset:0;z-index:-3}
+button{font:inherit;color:inherit;border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #428c81}
+svg{width:100%;height:100%;display:block;overflow:visible}
+header,nav,.controls,.brand,footer,.label,dialog section{display:flex;align-items:center;justify-content:center}
+header{height:10%;justify-content:space-between;padding:0 4%;position:relative;z-index:2}
+.brand{color:inherit;text-decoration:none;font-size:clamp(24px,2.5vw,42px);letter-spacing:2px;font-weight:1000;text-shadow:0 3px #fff5db;transform:rotate(-4deg)}
+.brand svg{width:1.65em;height:1.65em;margin-right:.15em}
+nav,.controls button,.pill,.action{border:2px solid #80563e;background:#fff8e5;box-shadow:inset 0 -4px #f5deb9,0 4px #90532c35;border-radius:50px}
+nav{position:absolute;left:50%;transform:translateX(-50%);font-size:clamp(18px,1.55vw,26px);gap:1vw;white-space:nowrap}
+nav button,.controls button{display:grid;place-items:center;width:clamp(42px,6.1vh,64px);aspect-ratio:1}
+nav svg,.controls svg{width:55%;height:55%}
+.controls{gap:1vw}
+button:hover{filter:brightness(1.04)}
+button:active{translate:0 2px}
+
+footer{position:absolute;width:100%;gap:1vw}
+.pill{padding:.47em 1.15em;display:flex;align-items:center;gap:.45em;font-size:clamp(13px,1.8vh,18px);border-width:1.5px}
+.pill svg{width:1.35em;height:1.35em}
+#msg{position:absolute;bottom:33.5%;left:50%;transform:translateX(-50%);background:#634332eb;color:white;padding:.55em 1em;border-radius:22px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:55}
+dialog{border:3px solid #79523c;border-radius:28px;background:#fff8e6;text-align:center;color:inherit;padding:24px;width:min(90vw,400px);box-shadow:0 7px #c98f60}
+dialog::backdrop{background:#53361c52;backdrop-filter:blur(3px)}
+dialog svg{height:80px}
+dialog p{line-height:1.9;font-weight:500;margin:12px 0 22px}
+.action{padding:10px 20px;margin:5px}
+.primary{background:#a6dabc;box-shadow:inset 0 -4px #81bc9b,0 4px #90532c35}
+@media(max-aspect-ratio: 1/1){
+header{align-items:flex-start}
+}
+@media(max-height:510px) and (orientation:landscape){.brand{font-size:20px}
+.controls button,nav button{width:34px}
+.pill{padding:2px 12px;font-size:12px}
+.label{border-radius:6px;border-width:1px}}
