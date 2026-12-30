@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猫咪特工队 · PlayNest</title>
+<link rel="stylesheet" href="../../../shared/css/base.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../index.html">‹ 专区</a><h1>猫咪特工队</h1><button id="pause" disabled>暂停</button></header>
+<div class="board">
+<canvas width="800" height="1200" aria-label="厨房战场，拖动或用方向键移动"></canvas>
+<div id="overlay">
+<section>
+<img src="cover.svg" alt="">
+<h2>厨房保卫战</h2>
+<p>拖动走位，水枪自动瞄准最近的敌人。<br>被包围时，点下方的水波弹震开敌人。</p>
+<p>躲开红圈里的落罐，每波选一次强化。<br>撑过五波，击败偷吃奶酪的鼠王！</p>
+<button id="start">出动！</button>
+</section>
+</div>
+</div>
+<button id="blast" disabled>水波弹</button>
+<small>拖动 / WASD / 方向键移动 · 空格释放水波弹</small>
+<img id="agent" src="agent.svg" hidden alt="">
+</main>
+</body></html>

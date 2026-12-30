@@ -1,0 +1,43 @@
+body{--paper:#fff4d8;--ink:#513037;--accent:#a73725;--edge:#75362b;background:radial-gradient(#edb46c 1px,transparent 2px) 0 0/22px 22px,#ffda98;color:var(--ink);display:grid;place-items:center;min-height:100svh}
+.night{--paper:#34345c;--ink:#fff1d0;--accent:#ffda85;--edge:#171934;background:radial-gradient(#55517b 1px,transparent 1.5px) 0 0/34px 34px,#21213e}
+main{width:min(94vw,420px);margin:10px auto 18px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{margin-bottom:10px}
+a,button{font-weight:bold;text-decoration:none;color:inherit;touch-action:manipulation;cursor:pointer;border:none;background:none;padding:7px 4px}
+h1{font-size:clamp(17px,5vw,22px)}
+.hero{width:100%;display:block;border-radius:24px 24px 0 0;max-height:26svh;object-fit:cover}
+section{background:var(--paper);border-radius:0 0 24px 24px;padding:16px;box-shadow:0 6px var(--edge);text-align:center;font-size:15px}
+h2{font-size:22px;margin:8px 0}
+p{line-height:1.65;margin:10px 0}
+.primary{width:100%;border-radius:15px;background:var(--accent);color:var(--paper);padding:14px;font-size:19px;box-shadow:0 4px var(--edge)}
+button:active{transform:translateY(2px)}
+strong,b{color:var(--accent)}
+.track{position:relative;background:#1e203e;border-radius:20px;height:12px;margin:10px 0}
+.track i{display:block;height:100%;border-radius:inherit;background:#ff927e}
+#lane{height:42px;margin:15px 4px}
+#lane i{position:absolute;background:#65daba}
+#pin{position:absolute;background:white;width:6px;height:54px;top:-6px;transform:translateX(-50%);border-radius:10px;box-shadow:0 0 8px #fff9}
+#prop{width:85px;margin:auto;filter:drop-shadow(0 5px 0 #15153055)}
+svg{display:block;width:100%}
+#note{font-size:14px;min-height:24px}
+nav,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+nav{margin:10px 0}
+nav button{border-radius:18px;background:#f5deb4}
+nav .selected{background:#553339;color:#fff2d2}
+.grid button{background:#fffaf0;border-radius:14px;box-shadow:0 3px #e6bd87;padding:5px;font-size:14px}
+.grid svg{height:min(9svh,78px)}
+.grid small{display:block;color:#a73725}
+.grid button:disabled{opacity:.46;box-shadow:none}
+.grid button:disabled svg{transform:rotate(48deg) scale(.75);filter:grayscale(1)}
+.grid button.next{outline:3px solid #119279;background:#cdffdd}
+.cat .track{background:#eac991;height:7px}
+.cat .track i{background:#c34f32}
+#note.pop{animation:pop .3s}
+@keyframes pop{50%{transform:scale(1.06)}}
+@media(max-height:720px){
+body.play .hero{max-height:17svh;object-position:50% 54%}
+section{padding:10px}
+p{margin:6px 0}
+#prop{width:60px}
+}
+@media(max-width:360px){section{font-size:13px}.grid button{font-size:12px}}

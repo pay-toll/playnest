@@ -24,6 +24,65 @@ function visit(file) {
   }
 }
 visit('index.html')
+const kitty='games/grown-ups/kitty-slide/'
+const levelFiles=[...read(kitty+'index.html').matchAll(/src="(levels\/[^"]+\/level.js)"/g)].map(m=>m[1])
+const slide=Function(read(kitty+'puzzle.js')+'\n'+levelFiles.map(file=>read(kitty+file)).join('\n')+'\nreturn {puzzle,stages}')()
+assert.equal(slide.stages.length,levelFiles.length)
+// Level 11: clear the two cells below the rabbit, then move it down once.
+const sugar=slide.stages[10]
+assert.equal(sugar.slug,'sugar')
+for(const mode of ['normal','hard']){
+  const model=slide.puzzle(sugar.shapes,sugar[mode])
+  let pos=sugar.start
+  for(const [i,d,end] of [[5,1,9],[3,4,16],[1,4,8]]){
+    const action=model.moves(pos).find(([j,v])=>j===i&&v===d)
+    assert.equal(action[2],end)
+    pos=model.apply(pos,action)
+  }
+}
+// A single icy corner is enough for the cat or a wide piece. Collect keys
+// crossed in transit, but never pass through another animal.
+const icy=slide.puzzle('CH',{ice:[5,9],keys:[10]})
+const catDown=icy.moves([1,16]).find(([i,d])=>i===0&&d===4)
+assert.equal(catDown[2],9)
+assert.equal(catDown[3],icy.locks)
+const wideDown=icy.moves([2,4]).find(([i,d])=>i===1&&d===4)
+assert.equal(wideDown[2],16)
+for (const [index,stage] of slide.stages.entries()) {
+  assert.equal(stage.id,index)
+  assert(levelFiles.includes('levels/'+stage.slug+'/level.js'))
+  for (const mode of ['normal','hard']) {
+    const label=stage.slug+' '+mode
+    const config=stage[mode]
+    const model=slide.puzzle(stage.shapes,{...stage,...config})
+    const {pieces,cols,rows,cells}=model
+    let pos=stage.start
+    assert.equal(pos.length,pieces.length)
+    const path=model.decode(pos,config.route)
+    function checkBoard() {
+      const occupied=new Set()
+      pieces.forEach(([w,h],i)=>{
+        const x=pos[i]%cols,y=Math.floor(pos[i]/cols)
+        assert(x>=0&&y>=0&&x+w<=cols&&y+h<=rows,label)
+        for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++){
+          const cell=pos[i]+dx+dy*cols
+          assert(cells[cell]&&!occupied.has(cell),label)
+          occupied.add(cell)
+        }
+      })
+    }
+    checkBoard()
+    let slides=0
+    for(const action of path){
+      assert(model.moves(pos).some(m=>m.join()===action.join()),label)
+      if(pos[action[0]]+action[1]!==action[2])slides++
+      pos=model.apply(pos,action)
+      checkBoard()
+    }
+    assert(model.won(pos),label)
+    if(config.ice?.length)assert(slides,label)
+  }
+}
 visit('tools/covers.html')
 const controls = read('games/kids/js/controls.js')
 const audio = controls.match(/new URL\("([^"]+)", document.currentScript.src/)[1]

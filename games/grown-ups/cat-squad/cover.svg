@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240">
+<rect width="400" height="240" fill="#108c91"/>
+<path fill="#16b5ac" d="M0 0h64l120 123L128 0h80l-24 123L312 0h88L184 123l216-50v58l-216-8 216 64v53h-45L184 123l62 117h-96l34-117L42 240H0v-55l184-62L0 151V87l184 36Z"/>
+<circle cx="173" cy="119" r="109" fill="#ffdc70"/>
+<g transform="translate(59 8) rotate(-9 100 100) scale(1.12)"><g stroke="#242941" stroke-linejoin="round" stroke-linecap="round" stroke-width="7">
+<path fill="#f88738" d="M64 170Q5 184 8 127q2-17 18-13 10 3 9 18-3 17 29 12"/>
+<path fill="#254f66" d="M59 125h82l10 53q-4 20-34 9l-7-12H91q-12 26-39 9Z"/>
+<path fill="#f04c39" d="M67 120l-54-22 12 23-19 16 58-4 41 28 42-35Z"/>
+<path fill="#ff9e43" d="M37 67 38 9q4-5 51 22h31l45-24 2 61q34 80-66 74Q2 142 37 67Z"/>
+<path fill="#ff7866" stroke="none" d="M48 26l25 13-24 17m106-30-23 13 24 16"/>
+<path stroke="#d9682f" d="M82 38l5 11m15-11v14m18-14-4 11"/>
+<path fill="#fff7dc" stroke="none" d="M49 104q22 7 52-14 30 20 54 14-5 32-54 32t-52-32"/>
+<path fill="#202b42" d="M35 62q60-7 133 0l-4 26q-7 22-42 12l-21-18-17 17q-37 12-44-12Z"/>
+<path stroke="#62e6ec" d="M52 72l27 8m43 0 27-8"/>
+<path fill="none" stroke-width="5" d="M96 106h10l-5 5v4q-7 10-14 1m14-1q8 10 14 1m-72-11-23-5m25 15-20 6m133-16 25-7m-27 16 22 7"/>
+<path fill="#fff5d8" d="M66 144q-19-9-21 10t24 13m71-22q19-9 21 10t-24 13"/>
+</g></g>
+<g stroke="#212940" stroke-width="6" stroke-linejoin="round" transform="rotate(-14 255 154)">
+<path fill="#f86c41" d="M207 156h39l-14 49h-27Z"/>
+<rect x="229" y="107" width="54" height="35" rx="15" fill="#78eeff"/>
+<rect x="186" y="130" width="119" height="46" rx="13" fill="#f9f5d9"/>
+<rect x="282" y="127" width="29" height="52" rx="7" fill="#ff7044"/>
+<path stroke="#1598ad" d="M223 144h39m-41 15h25"/>
+<path fill="#72edff" stroke="#13688c" d="M313 148q100-53 131-15l-5 43q-38-28-126-16Z"/>
+<path stroke="white" d="M330 147l59-13"/>
+</g><path fill="white" d="M34 36l6 16 14 5-14 5-6 17-5-17-16-5 16-5M326 19l8 22 21 8-21 6-8 22-7-22-22-6 22-8M346 182l5 13 14 5-14 6-5 15-5-15-14-6 14-5"/>
+</svg>

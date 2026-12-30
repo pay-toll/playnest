@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>草莓猫回家 · PlayNest</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="pets.js"></script>
+<script defer src="puzzle.js"></script>
+<script defer src="levels/berry/level.js"></script>
+<script defer src="levels/bunny/level.js"></script>
+<script defer src="levels/nap/level.js"></script>
+<script defer src="levels/pudding/level.js"></script>
+<script defer src="levels/cuddle/level.js"></script>
+<script defer src="levels/picnic/level.js"></script>
+<script defer src="levels/cream/level.js"></script>
+<script defer src="levels/paw/level.js"></script>
+<script defer src="levels/cake/level.js"></script>
+<script defer src="levels/classic/level.js"></script>
+<script defer src="levels/sugar/level.js"></script>
+<script defer src="levels/snowball/level.js"></script>
+<script defer src="levels/mint/level.js"></script>
+<script defer src="levels/bell/level.js"></script>
+<script defer src="levels/orchard/level.js"></script>
+<script defer src="levels/honey/level.js"></script>
+<script defer src="levels/treasure/level.js"></script>
+<script defer src="levels/post/level.js"></script>
+<script defer src="levels/aurora/level.js"></script>
+<script defer src="levels/midnight/level.js"></script>
+<script defer src="levels/garden/level.js"></script>
+<script defer src="levels/maple/level.js"></script>
+<script defer src="levels/cove/level.js"></script>
+<script defer src="levels/cloud/level.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../index.html">‹ 专区</a><h1>草莓猫回家</h1><button data-music>音乐</button><button id="choose">选关</button></header>
+<div class="stats"><b id="stage"></b><span id="score"></span></div>
+<div class="tray">
+<div id="board" aria-label="华容道棋盘"></div>
+<div class="exit">▼　回 家　▼</div>
+</div>
+<p id="message" role="status"></p>
+<nav id="actions">
+<button id="undo">↶ 撤销</button>
+<button id="hint">▶ 提示</button>
+<button id="redo">⟳ 重来</button>
+</nav>
+<nav id="playback" hidden>
+<button id="pause">暂停</button>
+<button id="speed">1× 速度</button>
+<button id="stop">返回棋盘</button>
+</nav>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><button data-music>音乐</button><div id="details"></div><button id="close">继续游戏</button></dialog>
+</body></html>
