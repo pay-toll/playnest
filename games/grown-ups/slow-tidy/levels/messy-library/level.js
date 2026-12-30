@@ -242,7 +242,7 @@
       (lit?r(46,51,40,26,3,walnut)+r(44,48,44,11,3,gold)+r(61,55,10,10,1,cream):'')
   }
   registerLevel({
-    id:6,slug:'messy-library',saveId:'messy-library-v3',name:'杂乱的图书馆',chapter:'困难',
+    id:6,workshop:true,slug:'messy-library',saveId:'messy-library-v3',name:'杂乱的图书馆',chapter:'困难',
     subtitle:'三个区域 · 167 件 · 约 10–15 分钟',
     cover:[80,81,'#f5d6a3'],zones:['借阅台','自习区','休息角'],height:650,
     groups:[['书刊',[0,1,2,3,4,5,28,29,30,31]],['馆藏',[6,7,8,9,10]],['文具',[11,12,13,14,15,27]],

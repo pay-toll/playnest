@@ -14,6 +14,7 @@ function loadRoom(){
   $('main').hidden=false
   $('main').dataset.level = level().slug
 
+  $('main').toggleAttribute('data-workshop',!!level().workshop)
   state=save.games[gameKey()]??=deal()
   if(state.scaleVersion!==2){
     // Upgrade existing layouts in place, preserving the order, moves and tray.

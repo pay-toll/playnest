@@ -1,0 +1,24 @@
+[data-workshop] #desk{border-radius:12px;outline:2px solid #804e35}
+[data-workshop] .item:not(.glow){filter:drop-shadow(1px 2px 1px #472e2085)}
+[data-workshop] .item.blocked{filter:brightness(.85) saturate(.87) drop-shadow(1px 2px 1px #45281e66)}
+[data-pose="paper"] svg{transform:scaleY(.78) skewX(-10deg)}
+[data-pose="flat"] svg{transform:scaleY(.94)}
+[data-pose="upright"]:before{content:"";position:absolute;inset:80% 12% 1%;background:#5c3a2870;border-radius:50%;pointer-events:none}
+[data-workshop] #places.quests [data-zone]{display:flex}
+[data-workshop] #places.quests button{width:min(15.7%,140px);flex-direction:column;gap:2px}
+@media(orientation:portrait){
+  [data-workshop] #pan{inset:28.7% 4px 17%}
+  [data-workshop] #tray{top:20%;height:8%;width:82%;left:9%}
+  [data-workshop] #bins{height:min(11%,20vw);top:7%}
+  [data-workshop] #places{bottom:9%;height:7.8%}
+  [data-workshop] #msg{bottom:17%}
+}
+@media(orientation:landscape) and (max-height:540px){
+  [data-workshop] #pan{inset:11% 1% 1% 54%}
+  [data-workshop] #bins{left:1%;width:52%;top:13%;height:22%}
+  [data-workshop] #tray{left:5%;width:44%;top:40%;height:17%}
+  [data-workshop] #places.quests{width:54%;height:18%;bottom:20%;gap:3px}
+  [data-workshop] footer{width:54%;height:18%;gap:5px}
+  [data-workshop] footer .pill{padding-inline:1vw}
+  [data-workshop] #msg{left:27%;bottom:19%}
+}

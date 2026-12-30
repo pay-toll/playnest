@@ -35,13 +35,13 @@ const tidy = 'games/grown-ups/slow-tidy/'
 const context = vm.createContext({save: {room: 0}})
 const scripts = [...read(tidy + 'index.html').matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1])
 for (const file of scripts) {
-  if (!/^(assets\/(items|food|furniture)|levels\/[^/]+\/level|js\/(levels|layout|rules|puzzles))\.js$/.test(file)) continue
+  if (!/^(assets\/(items|food|furniture)|levels\/[^/]+\/level|js\/(levels|layout|rules|puzzles|workshop))\.js$/.test(file)) continue
   vm.runInContext(read(tidy + file), context, {filename:file})
 }
 const {replayMoves, canFinishInOrder} = context
 const levels = vm.runInContext('levels', context)
 const slugs = Array.from(levels, level => level.slug)
-assert.deepEqual(slugs, ['desk','bedroom','living-room','kitchen','dorm','night-room','messy-library'])
+assert.deepEqual(slugs, ['desk','bedroom','living-room','kitchen','dorm','night-room','messy-library','bakery','lakeside','art-loft','rehearsal','seaside'])
 assert.equal(new Set(slugs).size, slugs.length)
 for (const [id,level] of levels.entries()) {
   assert.match(level.slug, /^[a-z0-9-]+$/)
@@ -49,7 +49,9 @@ for (const [id,level] of levels.entries()) {
   assert.equal(level.id, id)
   context.save.room = id
   for (const zone of level.zones.keys()) {
-    assert.match(level.backdrop(zone), /^<svg/)
+    const scene=level.backdrop(zone)
+    assert.match(scene, /^<svg/)
+    assert.doesNotMatch(scene,/undefined|NaN/)
     if (!level.deal) assert.equal(level.anchors(zone).length, level.anchors(0).length)
   }
   const boxes=level.deal?context.deal().queue:context.orders(level.size)
@@ -112,21 +114,25 @@ function checkRoom(slug) {
   }
   return game
 }
-// A library shelf has two layers at most. The earliest unfinished
+// Each workshop has two layers at most. The earliest unfinished
 // order always has a free item, even with all five tray slots full.
-context.save.room=slugs.indexOf('messy-library')
-const library=context.level()
-assert.equal(library.zones.length,3)
-assert.equal(library.chapter,'困难')
-{
+for(const library of levels.filter(l=>l.workshop)){
+  const {slug}=library
+  context.save.room=library.id
+  assert.equal(library.zones.length,3)
+  assert.equal(library.chapter,'困难')
   const game=context.deal()
-  assert.equal(game.tiles.length,167)
+  assert.equal(game.tiles.length,slug==='messy-library'?167:162)
   for(const zone of library.zones.keys()){
     const room=game.tiles.filter(t=>t.zone===zone)
     assert(room.length>=50&&room.length<=60)
     assert(room.every(t=>t.size>=60))
   }
-  for(const kind of [8,21,22,32]){
+  for(const kind of game.queue){
+    assert.equal(game.tiles.filter(t=>t.kind===kind).length,quota(kind))
+    assert.equal(library.groups.filter(([,kinds])=>kinds.includes(kind)).length,1)
+  }
+  if(slug==='messy-library')for(const kind of [8,21,22,32]){
     const items=game.tiles.filter(t=>t.kind===kind)
     assert.equal(new Set(items.map(t=>t.image)).size,items.length)
   }
@@ -135,6 +141,10 @@ assert.equal(library.chapter,'困难')
   const [phone,flash]=library.puzzles
   const trio=[phone.ids[0],phone.ids[1],flash.ids[1]]
   assert.deepEqual(Array.from(trio,id=>game.tiles[id].image),[52,78,79])
+  if(slug!=='messy-library'){
+    assert.equal(new Set(trio.map(id=>game.tiles[id].zone)).size,3)
+    for(const image of [52,78,79])assert.equal(game.tiles.filter(t=>t.image===image).length,1)
+  }
   assert(trio.every(id=>!game.tiles[id].cover.length))
   assert.equal(phone.ids[1],flash.ids[0])
   for(const order of [trio,[...trio].reverse()]){

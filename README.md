@@ -19,6 +19,11 @@
       - `kitchen/` — 暖阳厨房
       - `dorm/` — 女生大学宿舍
       - `messy-library/` — 杂乱的图书馆
+      - `bakery/` — 清晨面包房
+      - `lakeside/` — 湖畔露营地
+      - `art-loft/` — 阁楼画室
+      - `rehearsal/` — 乐队排练室
+      - `seaside/` — 海边纪念店
       - `night-room/` — 晚安卧室
 - `tools/` — 资源工具
 - `tests/` — 自动化检查
