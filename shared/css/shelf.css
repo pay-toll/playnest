@@ -18,7 +18,8 @@
   transition: transform .18s;
 }
 .shelf nav a:hover, .shelf nav a:focus-visible { transform: translateY(-6px); }
-.shelf :is(img,.kitty-cover) { display: block; width: 100%; height: auto; border-radius: 20px; }
+.shelf :is(img,.kitty-cover,.shadow-cover) { display: block; width: 100%; height: auto; border-radius: 20px; }
+.shadow-cover { background: linear-gradient(90deg,#ffd78c 50%,#413b79 50%); }
 .kitty-cover { background: #ffc8ba; }
 .shelf nav a div { position: relative; padding: 17px 44px 15px 10px; }
 .shelf nav a div::after {
@@ -34,7 +35,7 @@
 .shelf .cover { background: #ffda97; object-fit: contain; }
 @media (min-width: 761px) {
   .grown nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .grown :is(img,.kitty-cover) { aspect-ratio: 1.65; object-fit: cover; }
+  .grown :is(img,.kitty-cover,.shadow-cover) { aspect-ratio: 1.65; object-fit: cover; }
 }
 @media (min-width: 1050px) {
   .grown nav { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -44,7 +45,7 @@
   .shelf > p { margin-bottom: 24px; }
   .shelf nav { grid-template-columns: 1fr; gap: 16px; }
   .shelf nav a { display: flex; align-items: center; padding: 6px; border-radius: 21px; }
-  .shelf :is(img,.kitty-cover) { width: 37%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
+  .shelf :is(img,.kitty-cover,.shadow-cover) { width: 37%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; }
   .shelf nav a div { flex: 1; padding-right: 34px; }
   .shelf nav a div::after { right: 0; width: 30px; height: 30px; font-size: 13px; }
   .shelf nav a p { font-size: .8rem; }

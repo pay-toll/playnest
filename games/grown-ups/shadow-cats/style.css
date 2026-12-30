@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{margin:0;color:#403755;font-family:"Trebuchet MS",system-ui,sans-serif;display:grid;place-items:center;min-height:100svh;background:radial-gradient(#ddcce188 1.5px,transparent 1.8px) 0 0/22px 22px,#fff6ec;overscroll-behavior:none}
+main{width:min(94vw,calc((100svh - 268px)*.75),465px);min-width:min(94vw,285px);padding:8px 0 13px;text-align:center}
+header,#status,nav,.pad{display:flex;align-items:center;justify-content:space-between;gap:9px}
+h1,h2{margin:0;font-size:23px}
+button,a{font:inherit;font-weight:bold;border:none;border-radius:14px;cursor:pointer;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none;background:#fffcfa;padding:9px 13px;box-shadow:0 3px #d8b8aa,inset 0 0 0 1px #ebd7c7}
+button:disabled{opacity:.45;cursor:default}
+button:active:not(:disabled),button.press{transform:translateY(2px);box-shadow:none}
+#status{font-size:14px;margin:10px 4px 7px}
+#count{color:#755763}
+#pair{background:#4d4265;padding:5px;border-radius:22px;box-shadow:0 4px #362e4c;touch-action:none;user-select:none;-webkit-user-select:none}
+.world{overflow:hidden;position:relative}
+.day{background:#ffdf9a;border-radius:17px 17px 6px 6px}
+.night{margin-top:5px;border-radius:6px 6px 17px 17px;background:#373867}
+.land{position:relative;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:6/4}
+.cell{position:relative;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #ffffff20}
+.day .cell:nth-child(12n+1),.day .cell:nth-child(12n+3),.day .cell:nth-child(12n+5),.day .cell:nth-child(12n+8),.day .cell:nth-child(12n+10),.day .cell:nth-child(12n+12){background:#fff0c4}
+.night .cell:nth-child(12n+1),.night .cell:nth-child(12n+3),.night .cell:nth-child(12n+5),.night .cell:nth-child(12n+8),.night .cell:nth-child(12n+10),.night .cell:nth-child(12n+12){background:#474980}
+.cell svg,.cat svg{display:block;width:100%;height:100%}
+.cell svg{position:absolute}
+.cell.empty:nth-child(5n):after{content:'✦';color:#eda65488;font-size:12px}
+.night .cell.empty:nth-child(5n):after{color:#bebdff88}
+.cat{position:absolute;top:0;left:0;width:16.666667%;height:25%;transition:transform .16s ease-out;pointer-events:none}
+.night .cat svg{filter:drop-shadow(1px 0 #ffefd0) drop-shadow(-1px 0 #ffefd0) drop-shadow(0 -1px #ffefd0)}
+.arrived{background:#99e6ad!important;box-shadow:inset 0 0 0 3px #48a47d;border-radius:25%}
+.arrived svg{opacity:.3}
+.cat.home:after{content:'✓';position:absolute;right:0;top:0;background:#127456;color:white;border-radius:50%;width:1.3em;height:1.3em;font-weight:bold;font-size:13px}
+.door,.switch{font-size:clamp(19px,6vw,28px);font-weight:bold;color:#fff4c7;display:grid;place-items:center;width:80%;aspect-ratio:1;border-radius:17%;background:repeating-linear-gradient(90deg,#813f53 0 12%,#b65360 12% 25%);border:3px solid #723f50;box-shadow:0 3px #492e47}
+.switch{width:66%;border-radius:50%;background:#ed6e6c;border-color:#fff4ce;box-shadow:0 3px #924750,0 0 0 2px #a84356}
+.open{background:#287d75;border-color:#8ae9c9;box-shadow:none}
+.door.open{background:transparent;border-style:dashed;border-color:#239e87;color:#239e87}
+.night .door.open{color:#94ffd0;border-color:#94ffd0}
+#tip{display:grid;place-content:center;font-size:14px;line-height:1.42;height:49px;margin:3px 0}
+nav[hidden]{display:none}
+nav{margin-top:11px}
+nav button,.pad button{flex:1}
+.pad button{font-size:28px;line-height:1.2;padding:7px;background:#62549a;color:white;box-shadow:0 4px #403465}
+.pad button.press{background:#b84b67}
+#demo,#close,#stop{background:#fda48c;box-shadow:0 3px #c6756b}
+dialog{text-align:center;width:min(93vw,400px);border:3px solid #c7acd0;border-radius:25px;color:inherit;background:#fff7ed;padding:18px;max-height:90svh}
+dialog::backdrop{background:#26213aad;backdrop-filter:blur(3px)}
+#content{font-size:14px}
+#content div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#content button{padding:9px 3px}
+#content .current{outline:2px solid #a65694}
+#content .solved{background:#bcf0d7}
+#content .reunion{width:82%;border-radius:18px;margin:12px 0 0}
+#close{width:100%;margin-top:14px}
+@media(max-height:705px){main{width:min(94vw,calc((100svh - 235px)*.75));min-width:min(92vw,250px)}#tip{font-size:13px;height:41px}header,nav{font-size:14px}#status{margin:6px 2px 4px}.pad button{padding:4px}button,a{padding:8px}h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.cat{transition:none}}

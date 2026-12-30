@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>影子猫咪 · PlayNest</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<script defer src="rules.js"></script>
+<script defer src="levels/01.js"></script>
+<script defer src="levels/02.js"></script>
+<script defer src="levels/03.js"></script>
+<script defer src="levels/04.js"></script>
+<script defer src="levels/05.js"></script>
+<script defer src="levels/06.js"></script>
+<script defer src="levels/07.js"></script>
+<script defer src="levels/08.js"></script>
+<script defer src="levels/09.js"></script>
+<script defer src="levels/10.js"></script>
+<script defer src="levels/11.js"></script>
+<script defer src="levels/12.js"></script>
+<script defer src="levels/13.js"></script>
+<script defer src="levels/14.js"></script>
+<script defer src="levels/15.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<main>
+<header><a href="../index.html">‹ 专区</a><h1>影子猫咪</h1><button id="choose">选关</button></header>
+<div id="status"><b id="name"></b><span id="count"></span></div>
+<section id="pair" aria-label="滑动控制两只猫">
+<div class="world day"><div class="land"></div></div>
+<div class="world night"><div class="land"></div></div>
+</section>
+<div id="tip" role="status"></div>
+<div class="pad" aria-label="白猫移动方向">
+<button data-dir="L" aria-label="左">←</button><button data-dir="U" aria-label="上">↑</button>
+<button data-dir="D" aria-label="下">↓</button><button data-dir="R" aria-label="右">→</button>
+</div>
+<nav id="actions"><button id="undo">↶ 撤销</button><button id="demo">▷ 演示</button><button id="restart">⟳ 重来</button></nav>
+<nav id="playback" hidden><button id="pause">暂停</button><button id="speed">1× 速度</button><button id="stop">返回棋盘</button></nav>
+</main>
+<dialog><h2></h2><div id="content"></div><button id="close">返回</button></dialog>
+</body>
+</html>

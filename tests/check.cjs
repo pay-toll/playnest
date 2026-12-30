@@ -24,6 +24,27 @@ function visit(file) {
   }
 }
 visit('index.html')
+const shadow='games/grown-ups/shadow-cats/'
+const shadowFiles=[...read(shadow+'index.html').matchAll(/src="(levels\/\d+.js)"/g)].map(m=>m[1])
+const twins=Function(read(shadow+'rules.js')+'\n'+shadowFiles.map(f=>read(shadow+f)).join('\n')+'\nreturn {worlds,twinBoard}')()
+assert.equal(twins.worlds.length,15)
+for(const [id,level] of twins.worlds.entries()){
+  assert.equal(id,level.id)
+  const model=twins.twinBoard(level)
+  let state=model.start
+  for(const map of model.maps){
+    assert.equal(map.length,24)
+    for(const symbol of ['S','H'])assert.equal(map.split(symbol).length,2)
+  }
+  for(const dir of level.route){
+    assert(!model.won(state))
+    const next=model.step(state,dir)
+    assert.notEqual(next,state,level.title)
+    state=next
+  }
+  assert(model.won(state),level.title)
+  assert.equal(state.open,(model.maps[0].includes('|')?1:0)+(model.maps[1].includes('|')?2:0))
+}
 const kitty='games/grown-ups/kitty-slide/'
 const levelFiles=[...read(kitty+'index.html').matchAll(/src="(levels\/[^"]+\/level.js)"/g)].map(m=>m[1])
 const slide=Function(read(kitty+'puzzle.js')+'\n'+levelFiles.map(file=>read(kitty+file)).join('\n')+'\nreturn {puzzle,stages}')()
