@@ -1,5 +1,7 @@
 # PlayNest
 
+[在线试玩 PlayNest](https://pay-toll.github.io/playnest/)
+
 家庭小游戏网站，直接打开根目录的 [index.html](index.html) 即可试玩。
 
 ## 项目结构
