@@ -69,7 +69,6 @@ function illustrate(canvas, animal, cover = false) {
     return;
   }
   const ink = "#372838";
-  const mouse = animal === "mouse";
   const fish = animal === "fish";
   function oval(x, y, rx, ry, fill, tilt = 0) {
     pen.fillStyle = fill;
@@ -88,7 +87,7 @@ function illustrate(canvas, animal, cover = false) {
     oval(x - 2, y - 4, 3, 3, "white");
   }
   if (cover) {
-    pen.fillStyle = fish ? "#85dedf" : mouse ? "#ffda89" : "#b1e4ef";
+    pen.fillStyle = fish ? "#85dedf" : "#b1e4ef";
     pen.fillRect(0, 0, 360, 280);
     if (fish) {
       for (const [x,y,r] of [[42,90,10],[69,57,6],[297,170,9],[313,141,5],[108,223,8]]) {
@@ -102,13 +101,6 @@ function illustrate(canvas, animal, cover = false) {
       stroke("M240 0 V50","#fffdf3",3);
       oval(240,52,13,17,"#fffdf3");
       oval(240,45,13,10,"#f46450");
-    } else if (mouse) {
-      for (let y = 5; y < 300; y += 62) {
-        for (let x = y % 4 === 1 ? 0 : 44; x < 400; x += 88) {
-          oval(x,y,13,13,"#f7bb62");
-        }
-      }
-      oval(180,235,103,14,"#e7a448");
     } else {
       for (const x of [50,310]) {
         oval(x,63,45,12,"#ffffed");
@@ -123,7 +115,7 @@ function illustrate(canvas, animal, cover = false) {
         oval(x,y,6,6,"#ffbd42");
       }
     }
-    pen.translate(180, mouse ? 141 : 145);
+    pen.translate(180, 145);
     pen.scale(1.12, 1.12);
   } else {
     pen.translate(100,100);
@@ -142,14 +134,13 @@ function illustrate(canvas, animal, cover = false) {
     stroke("M56 9 Q63 20 71 9",ink,3);
     return;
   }
-  const fur = mouse ? "#8a86b0" : "#e89443";
-  const light = mouse ? "#bdb8d9" : "#ffb754";
-  if (mouse) stroke("M38 58 C95 87 105 31 78 28","#ef8e87",7);
+  const fur = "#e89443";
+  const light = "#ffb754";
   oval(0,41,53,38,fur);
   oval(0,45,39,33,"#fff3da");
   for (const side of [-1,1]) {
     const x = side * 51;
-    const radius = mouse ? 35 : 23;
+    const radius = 23;
     oval(x,-42,radius,radius,fur);
     oval(x,-42,radius*.73,radius*.73,"#ffaaa1");
   }
@@ -159,12 +150,6 @@ function illustrate(canvas, animal, cover = false) {
     eye(side * 31,-3);
     oval(side * 46,14,11,7,"#ffa291");
     oval(side * 42,59,15,10,"#ffb29a",side*.22);
-    if (mouse) {
-      pen.save();
-      pen.scale(side,1);
-      stroke("M51 21 L88 13 M54 27 L88 32",ink,2);
-      pen.restore();
-    }
   }
   stroke("M-12 21 Q-6 31 0 21 Q6 31 12 21",ink,3);
   oval(0,15,7,5,ink);

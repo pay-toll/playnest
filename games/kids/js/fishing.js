@@ -13,6 +13,10 @@ const species = [
   { name: "Zip", pace: "Small · Fast", size: 17, speed: 89, color: "#a9e484", fin: "#55ad75" },
   { name: "Bubbles", pace: "Big · Slow", size: 32, speed: 28, color: "#f7a195", fin: "#c96b89" },
   { name: "Skipper", pace: "Big · Fast", size: 29, speed: 75, color: "#91d9fa", fin: "#559ec8" },
+  { name: "Puff", pace: "Big · Slow", size: 35, speed: 23, color: "#fadc69", fin: "#ed9935", tall: .82 },
+  { name: "Stripe", pace: "Medium · Fast", size: 24, speed: 68, color: "#ff874d", fin: "#ba4741" },
+  { name: "Flash", pace: "Small · Fast", size: 16, speed: 108, color: "#65f3dc", fin: "#4096b0", tall: .38 },
+  { name: "Luna", pace: "Medium · Slow", size: 26, speed: 40, color: "#cea6ff", fin: "#9566cc", tall: .75 },
 ];
 
 const height = 520;
@@ -32,8 +36,8 @@ function makeFish(type, x, y, direction) {
 const fish = [
   makeFish(0, .38, 217, 1), makeFish(1, .57, 253, -1),
   makeFish(2, .72, 339, -1), makeFish(3, .26, 401, 1),
-  makeFish(0, .79, 291, -1), makeFish(1, .17, 313, 1),
-  makeFish(2, .43, 448, 1), makeFish(3, .88, 433, -1),
+  makeFish(5, .79, 289, -1), makeFish(6, .17, 310, 1),
+  makeFish(4, .49, 445, 1), makeFish(7, .88, 386, -1),
 ];
 
 function ellipse(context, x, y, rx, ry, color, rotation = 0) {
@@ -65,13 +69,34 @@ function line(color, weight, points) {
 
 function drawFish(context, type, x, y, size, direction, wag = 0) {
   const { color, fin } = species[type];
-  const tall = type === 2 ? .65 : type === 1 ? .43 : .53;
+  const tall = species[type].tall ?? (type === 2 ? .65 : type === 1 ? .43 : .53);
   context.save();
   context.translate(x, y);
   context.scale(direction * size, size);
   polygon(context, fin, [[-.7, 0], [-1.54 + wag, -.49], [-1.42 + wag, 0], [-1.54 + wag, .49]]);
-  ellipse(context, -.14, -.36, .48, .23, fin, -.28);
+  if (type === 4) {
+    for (let i = 0; i < 12; i++) {
+      context.rotate(Math.PI / 6);
+      polygon(context, fin, [[-.13,-.71],[0,-1.05],[.13,-.71]]);
+    }
+  } else if (type === 7) {
+    for (const side of [-1,1]) {
+      polygon(context, fin, [[-.7,0],[-.48,side*1.19],[.4,side*.43]]);
+    }
+  } else {
+    ellipse(context, -.14, -.36, .48, .23, fin, -.28);
+  }
   ellipse(context, 0, 0, 1, tall, color);
+  if (type === 5 || type === 7) {
+    for (const a of [-.62, -.18, .25]) {
+      ellipse(context, a, 0, .1, tall * Math.sqrt(1-a*a), type === 5 ? "#fff4de" : "#8058ad", .1);
+    }
+  } else if (type === 4) {
+    ellipse(context, 0, .46, .67, .32, "#fff3c5");
+    for (const a of [-.65,-.32,0]) ellipse(context, a, -.33, .09, .09, fin);
+  } else if (type === 6) {
+    ellipse(context, -.2, 0, .78, .095, "#195680");
+  }
   ellipse(context, -.19, .15, .34, .13, fin, -.37);
   for (let i = 0; i < 2; i++) {
     ellipse(context, -.42 + i * .26, -.23, .085, .055, "#ffffff70", -.25);
@@ -220,12 +245,13 @@ function update(dt) {
   }
   if (!shot) return;
 
-  shot.length += dt * (shot.returning ? -440 : 535);
+  shot.length += dt * (shot.returning ? -350 : 425);
   const hook = hookAt(shot.length, shot.angle);
   if (!shot.returning) {
     shot.caught = fish.find(swimmer => {
       const horizontal = (hook.x - swimmer.x * width) / (species[swimmer.type].size + 13);
-      const vertical = (hook.y + 5 - fishY(swimmer)) / (species[swimmer.type].size * .62 + 12);
+      const kind = species[swimmer.type];
+      const vertical = (hook.y + 5 - fishY(swimmer)) / (kind.size * (kind.tall ?? .62) + 12);
       return horizontal ** 2 + vertical ** 2 <= 1;
     });
     if (shot.caught || hook.y >= height - 33 || hook.x < 8 || hook.x > width - 8) {

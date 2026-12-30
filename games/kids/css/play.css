@@ -21,7 +21,6 @@
   width: min(30%, 33cqh, 152px); aspect-ratio: 1; transform: translate(-50%, -50%);
   border-radius: 50%; touch-action: manipulation;
 }
-.mouse #target { transition: left 1.5s ease-in-out, top 1.5s ease-in-out; }
 .hamster #target { transform: translate(-50%, -81%); }
 .hamster, .hamster #target { cursor: none; }
 .hammer {

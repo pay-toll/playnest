@@ -2,7 +2,7 @@
 .total > span { font-size: 1.4rem; }
 .total strong { font-size: 1.25rem; }
 .lake { position: relative; display: block; width: 100%; height: clamp(355px, 54vh, 540px); padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #166775; cursor: crosshair; touch-action: manipulation; }
-.notice { position: absolute; bottom: 13px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); border-radius: 99px; padding: 7px 16px; background: #143f49; color: #fffae9; font-size: .91rem; font-weight: 700; pointer-events: none; }
+.notice { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); border-radius: 99px; padding: 7px 16px; background: #143f49; color: #fffae9; font-size: .91rem; font-weight: 700; pointer-events: none; }
 .cast { cursor: pointer; min-width: 168px; min-height: 51px; border: 1px solid #d49238; border-radius: 14px; background: #ffc86a; box-shadow: 0 4px 0 #cb8b3a; font-size: 1.1rem; font-weight: 800; touch-action: manipulation; }
 .cast:hover { background: #ffd486; }
 .cast:active { transform: translateY(2px); box-shadow: 0 2px 0 #cb8b3a; }
