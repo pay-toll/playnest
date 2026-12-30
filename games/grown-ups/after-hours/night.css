@@ -55,3 +55,90 @@ p{font-size:12px;color:#aaaed1;margin:9px 3px}
 #shoe{animation:stride .32s alternate infinite}
 @keyframes stride{to{transform:translateY(-13px)}}
 @media(prefers-reduced-motion:reduce){#shoe{animation:none}}
+.strip{display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.strip button{padding:5px 6px;font-size:12px;background:#373c66}
+.strip button[aria-pressed=false]{opacity:.65;text-decoration:line-through}
+#zone{margin:0 auto 0 0;font-size:12px;gap:4px}
+#floor{touch-action:manipulation;-webkit-touch-callout:none}
+.cell.near{outline:2px solid #95f4de;outline-offset:-3px;border-radius:10px}
+.near:not(.red):not(.danger){background-color:#68e2cb23}
+.near:empty:before{content:"";display:block;margin:auto;width:8px;height:8px;background:#acfbea;border-radius:50%}
+#hero.quiet svg{filter:drop-shadow(0 0 4px #86ffe2)}
+#info{width:min(84vw,320px);color:#fff;background:#2a2a51;border:2px solid #aaa5ed;border-radius:22px;padding:22px;text-align:center}
+#info::backdrop{background:#12132dc9}
+#icon{width:96px;margin:auto}
+#info h2{margin:10px 0}
+#effect{line-height:1.75;color:#e1e6ff}
+#dismiss,#repeat{background:#9ef2de;color:#222444;margin-top:12px}
+#repeat.on{background:#ff9494}
+#leave{margin-left:8px}
+#walk{background:#864459}
+footer button{padding:7px 9px}
+@media(max-width:375px){#zone{font-size:11px}.strip button{padding:5px 4px}footer button{font-size:13px}}
+#hands[hidden]{display:none}
+#wheelBox{position:relative;max-width:320px;margin:16px auto 0}
+#wheelBox:before{position:absolute;content:"";top:-8px;left:50%;transform:translateX(-50%);border-top:30px solid #fff9df;border-left:13px solid transparent;border-right:13px solid transparent;z-index:1;filter:drop-shadow(0 2px 2px #361746)}
+#wheel{width:100%;height:auto;display:block;transform-origin:center}
+#spin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;width:26%;aspect-ratio:1;border:4px solid #fff4d9;background:#452849;padding:0;font-size:14px}
+#spin:disabled{opacity:1}
+.awake .sleeper,.awake .target:after{visibility:hidden}
+.awake .near{outline:none}
+#walker{position:absolute;z-index:4;pointer-events:none;transition:top .18s linear,left .18s linear}
+#walker svg{filter:drop-shadow(0 3px 2px #28183d99)}
+#walker #shoe{animation:none}
+#walker.march #shoe{animation:stride .18s alternate infinite}
+#walker.march svg{animation:march .36s linear infinite}
+@keyframes march{0%,100%{transform:rotate(-6deg)}25%,75%{transform:translateY(-10%)}50%{transform:rotate(6deg)}}
+#walker.caught:before{content:'！';position:absolute;top:-40%;left:12%;color:#ffe083;font-size:24px;font-weight:1000;text-shadow:1px 2px 1px #48223c;z-index:1}
+@media(prefers-reduced-motion:reduce){#walker{transition:none}#walker.march svg,#walker.march #shoe{animation:none}}
+nav button{padding:9px 2px;white-space:nowrap}
+#goal.urgent{color:#ff978f}
+#takeout{position:absolute;width:59%;bottom:-5%;right:-10%;filter:drop-shadow(0 0 2px #fff4ab)}
+@media(max-width:360px){nav button{font-size:12px}#goal{font-size:12px}}
+nav{gap:4px}
+nav button{font-size:clamp(11px,3.1vw,14px);padding:10px 1px}
+.patrolling .sleeper,.patrolling #cat{display:none}
+.patrolling .warning{outline:2px dashed #ffdd72;outline-offset:-3px;background:#ffc34b36}
+.patrolling .cell.red{outline:1px solid #ff8087;outline-offset:-2px}
+#guard{z-index:4}
+#guard #shoe{animation:none}
+#guard b{position:absolute;right:-2px;top:0;display:grid;place-items:center;background:#fff0b5;border:1px solid #633543;border-radius:50%;width:19px;height:19px;color:#502338;line-height:1}
+.cell.occupied:after{content:"藏好了";font-size:11px;position:absolute;left:0;right:0;bottom:5%;background:#8bf3d1;color:#163849;border-radius:8px}
+@media(max-width:370px){nav button{font-size:11px}}
+#cat b{position:absolute;top:-9%;right:0;padding:1px 4px;border-radius:8px;font:bold 12px/17px system-ui;background:#ffe195;color:#372040;box-shadow:0 1px 3px #25143799}
+#cat b.left,#cat b.right{font:bold 19px/19px Arial;padding:0 2px;background:#97eff9;border:1px solid #2b2749}
+#cat b.left{right:auto;left:-9%}
+#cat b.right{right:-9%}
+.dish{display:none}
+#cat.eating .dish{display:block}
+#cat.eating .catHead{transform-origin:30px 32px;animation:nibble .78s ease-in-out infinite}
+@keyframes nibble{0%,100%{transform:translateY(3px)}40%,70%{transform:translateY(12px) scaleY(.86)}55%{transform:translateY(9px) scaleY(.91)}}
+@media(prefers-reduced-motion:reduce){#cat.eating .catHead{animation:none;transform:translateY(9px)}}
+.happyEyes,#cat.eating .catEyes{display:none}
+#cat.eating .happyEyes{display:block}
+#cat{z-index:4}
+#itinerary:not([hidden]){display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;gap:5px;font-size:13px;color:#bbb9df;text-align:center}
+#itinerary span{flex:1;position:relative;background:#393c63;padding:5px 0;border-radius:9px}
+#itinerary .current{background:#ffc2dd;color:#47214a;font-weight:800}
+#itinerary .passed{color:#9de9ce}
+.patrolling .destination{box-shadow:inset 0 0 0 3px #ffc2dd;border-radius:10px;background:#ffc2dd33}
+#guard.busy b{font-size:12px;background:#ffc2dd}
+#pretend{position:absolute;width:44%;left:7%;top:8%}
+#pretend:after{content:"Zz";position:absolute;top:-18%;left:0;color:#fff5ce;text-shadow:1px 1px 2px #332a56;font-size:13px}
+@media(prefers-reduced-motion:no-preference){
+ #guard.busy svg{animation:look .68s ease-in-out infinite alternate}
+ #pretend{animation:breathe 1.5s ease-in-out infinite alternate}
+}
+@keyframes look{to{transform:translateY(0) rotate(-12deg)}}
+@keyframes breathe{to{transform:translateY(5%)}}
+#guard b{font:bold 17px/1 Arial;color:#271736;background:#ffec95}
+#guard.turning:after,#guard.looking:after,#guard.checking:after{position:absolute;top:-22%;left:-8%;content:"？";font:bold 22px/1.1 system-ui;color:#382038;background:#ffe259;border-radius:12px;padding:1px 3px;box-shadow:0 2px 4px #25133499}
+#guard.looking:after{content:"回头";font-size:11px;background:#ff9d9d}
+#guard.checking:after{content:"查";font-size:13px}
+#guard.busy b{font-size:16px}
+@media(prefers-reduced-motion:no-preference){#guard.turning:after{animation:blink .45s ease-in-out alternate infinite}}
+#goodnight{width:min(79vw,345px,58svh);max-width:100%;margin:auto}
+#twinkle{opacity:0}
+#overlay:has(#goodnight){background:radial-gradient(ellipse at 50% 45%,#664973,#171630 80%)}
+#pout{opacity:0}
+#overlay .sleepingPair{width:175px;max-width:60%;margin:auto}
