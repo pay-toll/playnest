@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>消了个命 · PlayNest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html">‹ 返回</a><h1>消了个命</h1><button id="pause" aria-label="暂停与玩法">Ⅱ 暂停</button></header>
+<section><button id="levels" aria-label="选关"></button><span id="loot" aria-label="宝物"></span><div class="track"><div id="fill"></div></div><b id="meters"></b></section>
+<nav aria-label="巨蛇速度"></nav>
+<div id="frame">
+<canvas aria-label="洞穴矿石。按住滑动连接相邻同色矿石，松手消除。"></canvas>
+<div id="danger"></div>
+<div id="toast" role="status"></div>
+</div>
+<p id="note"></p>
+<footer><button id="pick" aria-pressed="false"><svg viewBox="0 0 44 44"><path d="M8 38L31 7" stroke="#a95e39" stroke-width="8"/><path d="M8 38L31 7" stroke="#edb061" stroke-width="4"/><path d="M5 7Q34 1 40 34L21 16Z" fill="#b9e6f3" stroke="#6899ba" stroke-width="2"/></svg><span></span></button><button id="sound">音效开</button><button id="retry">重玩</button></footer>
+</main>
+<dialog aria-labelledby="title"><h2 id="title"></h2><div id="content"></div><div id="actions"></div></dialog>
+<script src="engine.js"></script>
+<script src="levels/01.js"></script>
+<script src="levels/02.js"></script>
+<script src="levels/03.js"></script>
+<script src="levels/04.js"></script>
+<script src="paint.js"></script>
+<script src="main.js"></script>
+</body></html>

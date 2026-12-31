@@ -24,6 +24,7 @@ function visit(file) {
   }
 }
 visit('index.html')
+require('./cave-run.cjs')
 const shadow='games/grown-ups/shadow-cats/'
 const shadowFiles=[...read(shadow+'index.html').matchAll(/src="(levels\/\d+.js)"/g)].map(m=>m[1])
 const twins=Function(read(shadow+'rules.js')+'\n'+shadowFiles.map(f=>read(shadow+f)).join('\n')+'\nreturn {worlds,twinBoard}')()

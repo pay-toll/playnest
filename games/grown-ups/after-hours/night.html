@@ -7,23 +7,33 @@
 <script defer src="night-audio.js"></script>
 <script defer src="night-art.js"></script>
 <script defer src="night-scene.js"></script>
-<script defer src="night-patrol.js"></script>
+<script defer src="night-menu.js"></script>
+<script defer src="night-levels/01-game.js"></script>
+<script defer src="night-levels/02-noodles.js"></script>
+<script defer src="night-levels/03-delivery.js"></script>
+<script defer src="night-levels/04-patrol.js"></script>
+<script defer src="night-levels/05-cat.js"></script>
 <script defer src="night.js"></script>
 <main>
 <header><a href="../index.html">‹ 返回</a><h1>千万别吵醒老婆</h1><button id="reset">重玩</button></header>
-<nav><button id="first">01 最后一局</button><button id="second">02 深夜泡面</button><button id="third">03 外卖到了</button><button id="fourth">04 起夜喝水</button></nav>
+<button id="chooseLevel" aria-haspopup="dialog"><span>☰　选关</span><b id="levelTitle"></b><span aria-hidden="true">⌄</span></button>
 <section><b id="goal"></b><div id="wake"></div></section>
 <div class="strip"><div id="zone" role="status"></div><button id="music">♫</button><button id="fx">音效</button></div>
 <div id="itinerary" hidden aria-label="老婆的行程"></div>
-<div id="room">
+<div id="stage"><div id="room">
 <div id="floor"></div>
 <div id="overlay" hidden></div>
+</div>
 </div>
 <div id="note" role="status"></div>
 <footer><button id="mode"></button><button id="walk" hidden>踩过去</button><button id="act"></button></footer>
 <p id="rules">点上下左右相邻格走一步，点身边物品互动。长按查看效果。猫头箭头指下一步，红格在清醒度 60% 时扩大，踮脚每关限 5 格。</p>
 <button id="preview">试看小剧场 · 老婆醒了</button>
 </main>
+<dialog id="levelMenu" aria-labelledby="menuTitle">
+<header><h2 id="menuTitle">选择关卡</h2><button id="closeMenu" aria-label="关闭选关">×</button></header>
+<div id="choices"></div>
+</dialog>
 <dialog id="info"><div id="icon"></div><h2 id="object"></h2><div id="effect"></div><button id="dismiss">知道了</button></dialog>
 <dialog id="scene" aria-label="老婆醒了">
 <div id="line" aria-live="polite"></div>

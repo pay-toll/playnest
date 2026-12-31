@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{color:#55382e;font:15px/1.4 system-ui,"Microsoft YaHei",sans-serif;background:#f8eedc}
+body{margin:0;min-height:100svh;background:linear-gradient(90deg,#eebc8524 50%,transparent 50%),linear-gradient(#eebc8524 50%,transparent 50%);background-size:34px 34px}
+main{width:min(96vw,506px);margin:auto;padding:max(6px,env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
+header,footer,.ticket,.message,.top,#steps{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:3px 6px 9px;gap:5px}
+button,a{color:inherit;background:none;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation;text-decoration:none;border:0;padding:8px 10px;border-radius:16px}
+h1,h2{font-size:clamp(19px,5vw,24px);letter-spacing:2px;margin:0}
+header button,footer button,.top button{background:#fffaf0;box-shadow:0 3px #e1c5a4;font-size:14px}
+#counter{border:2px solid #b67f58;background:#fffaf0;border-radius:27px;box-shadow:0 6px #daae7e,0 12px 22px #ac693820;padding:10px}
+.ticket{padding:3px 5px 10px;gap:5px}
+#name{font-size:17px;white-space:nowrap;color:#944629}
+#story{font-size:13px;text-align:right;color:#825a47}
+#bath{position:relative;width:min(100%,max(265px,100svh - 325px));aspect-ratio:1;margin:auto;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;overflow:hidden;border-radius:19px;background:#bce5df}
+#room,#toy,canvas,#bits{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+svg{display:block;width:100%;height:100%;overflow:visible}
+#tool,.bit,.shine,.guide{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+#tool{width:19%;display:none;filter:drop-shadow(1px 5px 3px #45352e35)}
+#bits .bit{filter:drop-shadow(0 3px 1px #51301f44)}
+.guide{width:16%;aspect-ratio:1;border-radius:50%;border:3px dashed white;box-shadow:0 0 0 3px #ef8359;animation:ping .68s infinite alternate}
+@keyframes ping{to{transform:translate(-50%,-50%) scale(1.12);opacity:.68}}
+.message{margin:10px 4px 6px;gap:4px;font-size:14px}
+#count{font-weight:800;color:#27736d;white-space:nowrap}
+.bar{height:8px;background:#eddfca;border-radius:8px;overflow:hidden;margin:0 4px 11px}
+#fill{background:repeating-linear-gradient(120deg,#64bca9 0 10px,#79cdb8 10px 18px);height:100%;transition:width .18s}
+#steps{gap:4px}
+.step{flex:1;min-width:0;text-align:center;border-radius:15px;font-size:13px;font-weight:700;padding:5px 0;position:relative;color:#886750}
+.step svg{width:100%;height:clamp(30px,6svh,46px);margin:0 auto 3px}
+.step.active{background:#ffdf9a;box-shadow:inset 0 0 0 2px #e69349;color:#653421}
+.step.done:after{position:absolute;top:1px;right:0;content:'✓';background:#418b7e;color:white;border-radius:50%;width:17px}
+
+.message{justify-content:center;font-size:17px}
+.step{font-size:15px}
+#friends{padding:16px 0 8px;gap:8px}
+#friends button{flex:1;background:#fffaf0;padding:2px 0 6px;font-size:14px}
+#friends svg{height:clamp(42px,8svh,68px)}
+#friends button[aria-pressed=true]{background:#ffe3a8;outline:2px solid #b97840}
+@media(max-height:660px){
+ #counter{padding:6px}.ticket{padding:1px 4px 4px}#story{font-size:11px}#name{font-size:15px}
+ .message{font-size:15px;margin:6px 0}.step{font-size:13px}
+ #bath{width:min(100%,max(228px,100svh - 315px))}
+ #friends{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

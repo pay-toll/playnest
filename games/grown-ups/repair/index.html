@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>时光修理铺 · 小猫闹钟</title>
+<link rel="stylesheet" href="shop.css">
+<script defer src="bench.js"></script>
+<script defer src="clock.js"></script>
+<main>
+<header><a href="../index.html">‹ 返回</a><nav><b>01 闹钟</b><a href="radio.html">02 收音机 ›</a></nav><button id="sound">音效 开</button></header>
+<section>
+<div class="order"><b>委托 01　小猫闹钟</b><button id="hint">给点提示</button></div>
+<p id="note" aria-live="polite"></p>
+</section>
+<div id="mat">
+<svg id="clock" viewBox="0 0 400 390" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="gold" x2=".35" y2="1"><stop stop-color="#fff6ba"/><stop offset=".33" stop-color="#ffc459"/><stop offset=".72" stop-color="#bb672e"/><stop offset="1" stop-color="#ffde87"/></linearGradient>
+<radialGradient id="fur" cx=".38" cy=".25" r=".78"><stop stop-color="#ffcd80"/><stop offset=".8" stop-color="#f3994b"/><stop offset="1" stop-color="#ce6233"/></radialGradient>
+<linearGradient id="steel" x2=".4" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#acbfc3"/><stop offset="1" stop-color="#61757b"/></linearGradient>
+<radialGradient id="ivory"><stop stop-color="#fffdf0"/><stop offset=".92" stop-color="#ffefc9"/><stop offset="1" stop-color="#edc495"/></radialGradient>
+</defs>
+<g id="art"></g>
+</svg>
+</div>
+<div id="tray"></div>
+<footer><button id="reset">重来</button><button id="flip">翻到背面</button><button id="test">试机</button></footer>
+<dialog id="ending"><h2>早安，小猫！</h2><p>“爸爸，它又会摇尾巴啦！明天我跟它一起起床。”</p><button id="again">再修一次</button><a href="radio.html">下一关 ›</a></dialog>
+</main>
+</html>
+

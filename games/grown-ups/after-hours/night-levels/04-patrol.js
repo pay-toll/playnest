@@ -11,14 +11,29 @@ const rounds=trip.flatMap((phase,k)=>phase.tiles.map((pos,i)=>({
   check:k===2&&i===phase.tiles.length-2
 })))
 const nightRoute=rounds.map(r=>r.pos)
-const patrolLevel={
-  title:'老婆起来喝水',patrolling:true,tasks:['pc','bed'],
+levels.push({
+  title:'起夜喝水',icon:['cooler'],summary:'避开她的视线，回床装睡',
+  patrolling:true,tasks:['pc','bed'],
+  props:{
+    closet:['躲进衣柜','衣柜','在相邻格躲进柜子。藏好后点等一回合，让老婆过去。点衣柜上下左右任意空格就能出去。'],
+    cooler:['饮水机','饮水机','老婆喝完水会检查左下角的电脑，再回床找你。'],
+  },
+  describe(type,i,title,tip){
+    if(i===nightRoute[state.turn]){
+      title='老婆 · 起夜喝水'
+      tip='箭头是她的朝向，前方最多看 4 格。身后可以贴着走，左右紧邻也会被抓。家具能挡视线，黄框是下回合新增的危险区。'
+    }else if(type==='bed')tip='钻进被窝后会自动装睡到她回来。电脑没关，仍会被发现。'
+    else if(type==='hero'||type==='floor')tip='可以等一回合让她先走。她背后的格子可以走，但要避开红格和黄框。'
+    else if(type==='pc')tip='她喝完水会过来检查电脑。提前关机，再赶回床上装睡。'
+    return [title,tip]
+  },
+  rules:'箭头是她的朝向。正后方贴身安全，侧面贴身会被抓。问号出现后还有一回合躲藏。她回床时，你必须已在被窝里。',
   items:[[5,'bed',2,2],[2,'window',2],[18,'cooler'],[42,'pc',2],[40,'closet'],[45,'closet'],
     [28,'sofa',2],[30,'sofa',2],[33,'sofa',2],[46,'sofa',2],
     [15,'sofa',2],[0,'plant'],[7,'plant'],[21,'plant'],[48,'plant']],
   intro:'先关左边电脑。她喝水时会回头！正后方贴身安全，侧面贴身会被抓。',
   ending:'她亲了你一下，拉好被子。你差点没忍住笑。'
-}
+})
 function facing(turn){
   const r=rounds[turn]
   if(r.warn)return -7

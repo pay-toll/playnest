@@ -16,6 +16,10 @@ function picture(name,w=1,h=1){
       path('M24 35h12l-2 12h-8Z',cream)+dot(22,27,2,'#ff8877')+dot(38,27,2,blue)+path('M22 9h14'),
 
     delivery:box(4,1,52,57,'#874f58',3)+box(10,6,40,49,'#cc8166',2)+box(17,10,25,14,'#ffdf96',3)+dot(43,32,3,cream)+path('M10 55L13 35H35L38 55Z','#ffb141')+path('M18 36v-4a6 6 0 0 1 12 0v4M20 44l4 4 7-7'),
+    feeder:box(10,3,40,39,'#b5adf9',10)+box(15,9,30,12,ink)+path('M21 15h4m5 0h9',blue)+box(20,29,20,13,ink)+bowl+dot(30,47,3,cream),
+    stash:box(4,3,52,54,'#ac655c',5)+box(8,7,44,45,'#edb179',4)+box(15,11,30,12,ink,3)+path('M20 17h2m5 0h2m5 0h2m5 0h1')+dot(30,40,6,cream)+dot(20,34,2,cream)+dot(28,30,2,cream)+dot(37,31,2,cream),
+    kibble:path('M12 5H48L45 15Q55 35 50 54H10Q5 35 15 15Z','#f59a68')+path('M13 14H47')+dot(30,38,9,cream)+dot(18,29,3,cream)+dot(29,24,3,cream)+dot(41,28,3,cream),
+    bathroom:box(3,2,114,56,'#51668f')+box(9,6,102,49,'#93d8dd',3)+path('M60 7v47M50 31v10m20-10v10')+box(40,8,40,18,'#314366',4)+label(48,22,'WC')+box(19,49,82,9,'#dca497',4),
     door:box(4,1,52,57,'#874f58',3)+box(10,6,40,49,'#cc8166',2)+box(17,10,25,14,'#805577',3)+dot(43,32,3,cream),
     phone:box(14,4,32,52,ink,7)+box(17,8,26,42,'#62dabb',4)+path('M23 18h26v17H34l-8 6v-6h-3Z',cream)+path('M29 26h1m5 0h1m5 0h1')+dot(30,53,1,cream),
     fridge:box(6,1,48,57,'#81b0d4')+box(6,1,48,22,'#bbe7f4')+path('M14 10v6m0 14v14')+path('M27 33l15-3 3 15-15 3Z','#ffda7d')+dot(35,32,3,'#f37273'),
@@ -48,5 +52,6 @@ function picture(name,w=1,h=1){
     plant:box(14,31,32,23,wood)+path('M31 37Q6 38 5 15Q21 10 28 29Q18 8 35 2Q46 12 35 28Q41 12 56 17Q54 37 31 37','#70c7a9'),
     window:box(2,2,116,54,'#a5a2dc')+box(8,7,104,43,'#293870')+path('M35 12a15 15 0 1 0 12 25Q27 34 35 12','#ffe49e')+path('M59 6v45M76 18h6m-3-3v6m16 13h5m-3-3v6')
   }
+  if(name==='remote')return picture('phone')
   return `<svg viewBox="0 0 ${60*w} ${60*h}" stroke="${ink}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${props[name]}</svg>`
 }

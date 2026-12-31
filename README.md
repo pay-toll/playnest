@@ -9,7 +9,10 @@
 - `shared/` — 公共 CSS 和 JavaScript
 - `assets/` — 封面图片、插画和音频
 - `games/kids/` — 儿童游戏
+  - `cat-chaos/` — 猫咪今日拆家，点点房间里的玩具，和橘猫一起捣蛋
+  - `plush-spa/` — 绒绒洗澡澡，每只玩偶的配置在 `levels/` 下
 - `games/grown-ups/` — 大朋友专区
+  - `cave-run/` — 消了个命，`levels/` 每关一个文件。字母按 A、B、C 顺序标注一条无镐解，点号由固定种子填色，井号为岩壁。
   - `slow-tidy/` — 慢慢收
     - `assets/` — 游戏美术资源
     - `css/` — 界面样式
