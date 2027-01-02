@@ -42,3 +42,13 @@ svg{display:block;width:100%;height:100%;overflow:visible}
  #friends{padding-top:12px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.collect{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;padding:0;aspect-ratio:1;filter:drop-shadow(0 3px 2px #66392144)}
+.collect:active{scale:.92}
+#choices:not(:empty){display:flex;justify-content:center;gap:8px}
+#choices:not(:empty)+#steps{display:none}
+#choices button{background:#faefd9;font-size:14px;padding:3px 10px;min-width:20%}
+#choices svg{height:clamp(36px,6svh,48px)}
+#choices [aria-pressed=true]{background:#ffdf9a;outline:2px solid #e69349}
+.step{font-size:clamp(11px,3vw,14px);white-space:nowrap}
+@media(max-width:370px){#steps{gap:0}.message{font-size:14px}#choices button{padding:3px 6px}}

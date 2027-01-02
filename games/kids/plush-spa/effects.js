@@ -58,7 +58,7 @@ function foam(x,y,i){
   const size=16+4*Math.sin(47*i)
   for(const [a,b,r] of [[0,0,size],[12*Math.cos(i),-11,8+i%6],[-10,10*Math.sin(i),6+i%4]]){
     disc(x+a,y+b,r+1,'#95caddb0')
-    disc(x+a,y+b,r,['#edfdff','#ddf4fb','#f4f4ff','#ccecf7'][i%4])
+    disc(x+a,y+b,r,soap[2][i%4])
     disc(x+a-r*.3,y+b-r*.38,r*.29,'white')
   }
 }
@@ -79,17 +79,17 @@ function drop(x,y,i){
 }
 function paint(){
   pen.clearRect(0,0,400,400)
-  if(phase<2)guest.spots.forEach(([x,y],i)=>stain(x,y,i))
-  if(phase===1){
+  if(phase===2)guest.spots.forEach(([x,y],i)=>stain(x,y,i))
+  if(phase===2){
     pen.globalCompositeOperation='destination-out'
     points.forEach(([x,y],i)=>{if(hit.has(i))disc(x,y,30,'black')})
     pen.globalCompositeOperation='source-over'
   }
-  if(phase===1||phase===2){
+  if(phase===2||phase===4){
     // Paint in a stable scattered order so the bubbles overlap naturally.
     for(const k of layers){
-      if(hit.has(k)===(phase===1))foam(...points[k],k)
+      if(hit.has(k)===(phase===2))foam(...points[k],k)
     }
   }
-  if(phase===3)points.forEach(([x,y],i)=>{if(!hit.has(i))drop(x,y,i)})
+  if(phase===5)points.forEach(([x,y],i)=>{if(!hit.has(i))drop(x,y,i)})
 }

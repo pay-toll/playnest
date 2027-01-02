@@ -31,3 +31,16 @@ footer{justify-content:center;gap:4cqw;padding:2cqw 0 .5cqw;font-size:2.2cqw}
  #paws{gap:1.7cqw}#paws svg{width:5.5cqw}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#rooms{display:flex;gap:1cqw;padding:0 0 1.6cqw}
+#rooms button{flex:1;display:flex;align-items:center;justify-content:center;gap:1cqw;background:#fffaf0;border:2px solid #995d40;box-shadow:0 3px #bb7950;border-radius:1.8cqw;font-size:2.2cqw;padding:.45cqw 0}
+#rooms button[aria-pressed=true]{background:#ffdc76;box-shadow:0 3px #995d40}
+#rooms svg{width:4.7cqw}
+#rooms small{color:#985131;font-size:1.8cqw}
+@media(min-aspect-ratio:1/1){main{width:min(96vw,102svh,1140px)}}
+@media(max-aspect-ratio:1/1){
+ main{width:min(97vw,51svh)}
+ #rooms{padding-bottom:3cqw}
+ #rooms button{font-size:3.6cqw;border-radius:3cqw;gap:.5cqw;min-height:42px}
+ #rooms svg{width:8cqw}
+ #rooms small{font-size:2.8cqw}
+}

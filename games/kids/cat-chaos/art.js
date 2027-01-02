@@ -45,7 +45,7 @@ function room(w,h,night=false){
  flat(many(4,i=>dot(-141+94*i,-66,7,'#72c7ac')))+
  box(-213,-14,426,77,'#60bdaa',24)+box(-189,-27,378,60,'#c1f2d2',26)+path('M0-25V30')+
  many(2,i=>box(-242+424*i,-60,60,114,mint,25)+line(`M${-229+424*i}-27q0-22 20-22`,milk,6))
- return flat(box(0,0,w,h,'#ffe6bf',0)+many(w/40,i=>box(i*40,0,16,y,'#ffcf9f66',0))+
+ return flat(box(0,0,w,h,['#ffe6bf','#cbf5e9','#ffe0ed','#dedaff'][current],0)+many(w/40,i=>box(i*40,0,16,y,current?'#ffffff40':'#ffcf9f66',0))+
  box(0,y-89,w,92,'#ffcb98',0)+box(0,y-92,w,10,'#edac79',0)+box(0,y-15,w,18,milk,0)+
  box(0,y,w,h-y,'#f5bf87',0)+many(10,i=>box(0,y+i*56,w,3,'#dc9966',0)+many(5,j=>box((i%2)*120+240*j,y+56*i,3,56,'#e6a26e',0)))+
  oval(x,y+52,252*k,38,'#bc6c413d'))+
@@ -53,5 +53,5 @@ function room(w,h,night=false){
  many(2,i=>at(i?w-1:1,0,path(`M0 15q${i?-x/3:x/3} 102 ${i?-x*.62:x*.62} 8`)+many(4,j=>at((i?-1:1)*(j+.55)*x*.15,42+23*Math.sin(j),path('M-16 0L0 36L16 0Z',colors[(i*3+j)%6]),small?.8:1,(j-2)*(i?15:-15)))))+
  at(small?95:122,small?237:213,shelf,small?.9:1.15)+at(w-(small?95:122),small?237:213,shelf,small?.9:1.15)+
  flat(oval(x,(h+y)/2+26,w*.45,(h-y)*.44,'#dc8c63')+oval(x,(h+y)/2+18,w*.45,(h-y)*.44,'#fff6d6')+oval(x,(h+y)/2+18,w*.42,(h-y)*.39,'#f9af94')+oval(x,(h+y)/2+18,w*.408,(h-y)*.367,'#ffe3be')+many(10,i=>at(x+Math.cos(i*.628)*w*.348,(h+y)/2+18+Math.sin(i*.628)*(h-y)*.3,paw('#f5bd8e'),.66,i*36)))+
- at(x,y-11,sofa,k)
+ at(x,y-11,counters[current]||sofa,k)
 }
