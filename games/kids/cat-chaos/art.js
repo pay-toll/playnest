@@ -29,29 +29,3 @@ ${oval(-31,45,12,15,milk)}
 <g id="swat">${oval(35,41,14,17,milk)+at(24,30,paw('#ff958e'),.55)}</g>`
 const flower=many(5,i=>at(0,0,oval(0,-13,9,11,milk),1,72*i))+dot(0,0,8,honey)
 const cloud=path('M-69 12Q-73-15-39-12C-30-58 25-55 33-19Q66-26 69 12Z',milk)
-function room(w,h,night=false){
- const x=w/2,small=w===600,y=small?424:345,k=small?.79:1
- const shelf=box(-85,0,170,17,'#eea566')+box(-64,17,18,21,'#d58955')+box(46,17,18,21,'#d58955')
- const sky=night ? dot(-65,73,32,'#fff7bb')+dot(-51,62,28,'#535294')+many(9,i=>at(91*Math.sin(i*28),39+14*i,star,.36)):
-  at(-65,122,cloud,.86)+at(83,90,cloud,.7)+dot(-65,73,29,honey)
- const windowPane=box(-152,8,304,226,'#fff2d7',75)+box(-137,22,274,198,night?'#535294':'#98dcff',62)+
- flat(sky+path('M-136 171Q-70 129 0 179Q80 129 136 170V214H-136Z',night?'#437383':'#95d896'))+
- box(-7,20,14,201,milk)+box(-137,126,274,12,milk)+box(-175,211,350,18,'#ffbe77')+
- many(2,i=>`<g transform="scale(${i?1:-1} 1)">`+path('M78-5Q84 65 132 124L103 202Q128 217 143 204Q169 217 185 199L168 121L178-5Z','#ff9385')+
- line('M110 12Q118 73 146 110M151 11L156 97M143 149L133 187','#ed725f',5)+box(128,115,47,17,honey)+' </g>')
- const sofa=box(-188,28,26,47,'#b6774c')+box(162,28,26,47,'#b6774c')+
- box(-213,-120,426,172,'#4ea99a',46)+box(-205,-131,410,148,mint,42)+
- many(2,i=>box(-191+193*i,-115,189,112,'#a1e5cc',31))+
- flat(many(4,i=>dot(-141+94*i,-66,7,'#72c7ac')))+
- box(-213,-14,426,77,'#60bdaa',24)+box(-189,-27,378,60,'#c1f2d2',26)+path('M0-25V30')+
- many(2,i=>box(-242+424*i,-60,60,114,mint,25)+line(`M${-229+424*i}-27q0-22 20-22`,milk,6))
- return flat(box(0,0,w,h,['#ffe6bf','#cbf5e9','#ffe0ed','#dedaff'][current],0)+many(w/40,i=>box(i*40,0,16,y,current?'#ffffff40':'#ffcf9f66',0))+
- box(0,y-89,w,92,'#ffcb98',0)+box(0,y-92,w,10,'#edac79',0)+box(0,y-15,w,18,milk,0)+
- box(0,y,w,h-y,'#f5bf87',0)+many(10,i=>box(0,y+i*56,w,3,'#dc9966',0)+many(5,j=>box((i%2)*120+240*j,y+56*i,3,56,'#e6a26e',0)))+
- oval(x,y+52,252*k,38,'#bc6c413d'))+
- at(x,0,windowPane,k)+
- many(2,i=>at(i?w-1:1,0,path(`M0 15q${i?-x/3:x/3} 102 ${i?-x*.62:x*.62} 8`)+many(4,j=>at((i?-1:1)*(j+.55)*x*.15,42+23*Math.sin(j),path('M-16 0L0 36L16 0Z',colors[(i*3+j)%6]),small?.8:1,(j-2)*(i?15:-15)))))+
- at(small?95:122,small?237:213,shelf,small?.9:1.15)+at(w-(small?95:122),small?237:213,shelf,small?.9:1.15)+
- flat(oval(x,(h+y)/2+26,w*.45,(h-y)*.44,'#dc8c63')+oval(x,(h+y)/2+18,w*.45,(h-y)*.44,'#fff6d6')+oval(x,(h+y)/2+18,w*.42,(h-y)*.39,'#f9af94')+oval(x,(h+y)/2+18,w*.408,(h-y)*.367,'#ffe3be')+many(10,i=>at(x+Math.cos(i*.628)*w*.348,(h+y)/2+18+Math.sin(i*.628)*(h-y)*.3,paw('#f5bd8e'),.66,i*36)))+
- at(x,y-11,counters[current]||sofa,k)
-}

@@ -28,6 +28,7 @@ let previousTime;
 let angle = 0;
 let shot = null;
 let total = 0;
+const buddy = fishingBuddy();
 
 function makeFish(type, x, y, direction) {
   return { type, x, y, direction, phase: Math.random() * Math.PI * 2 };
@@ -173,14 +174,15 @@ function drawScenery() {
 
 function drawDock() {
   const x = width / 2;
-  ellipse(ctx, x, surface + 8, 69, 10, "#164c6550");
+  const end = 184 * buddy.scale();
+  ellipse(ctx, x + (end-53)/2, surface + 8, (end+75)/2, 10, "#164c6550");
   ctx.fillStyle = "#7b5645";
   ctx.fillRect(x - 45, surface - 13, 8, 31);
-  ctx.fillRect(x + 37, surface - 13, 8, 31);
-  polygon(ctx, "#d8a977", [[x - 53, surface - 10], [x - 38, surface - 25], [x + 38, surface - 25], [x + 53, surface - 10]]);
+  ctx.fillRect(x + end - 18, surface - 13, 8, 31);
+  polygon(ctx, "#d8a977", [[x - 53, surface - 10], [x - 38, surface - 25], [x + end - 12, surface - 25], [x + end, surface - 10]]);
   ctx.fillStyle = "#99684c";
-  ctx.fillRect(x - 53, surface - 10, 106, 8);
-  line("#ae7952", 1.5, [[x - 46, surface - 16], [x + 46, surface - 16]]);
+  ctx.fillRect(x - 53, surface - 10, end+53, 8);
+  line("#ae7952", 1.5, [[x - 46, surface - 16], [x + end-7, surface - 16]]);
 
   line("#435064", 8, [[x - 18, 118], [x - 17, 136], [x - 9, 136]]);
   line("#435064", 8, [[x - 30, 118], [x - 31, 136], [x - 26, 136]]);
@@ -224,7 +226,7 @@ function fishY(swimmer) {
 }
 
 function cast() {
-  if (shot) return;
+  if (shot || buddy.rescue()) return;
   KidsControls.cast();
   shot = { angle, length: 78, returning: false, caught: null };
   castButton.setAttribute("aria-disabled", "true");
@@ -234,6 +236,7 @@ function cast() {
 
 function update(dt) {
   elapsed += dt;
+  buddy.step(dt);
   if (!shot) angle = Math.sin(elapsed * 1.28) * Math.min(.86, Math.atan(width * .51 / 340));
 
   for (const swimmer of fish) {
@@ -264,14 +267,16 @@ function update(dt) {
       KidsControls.caught();
       totalLabel.textContent = ++total;
       counts[type].value = Number(counts[type].value) + 1;
-      notice.textContent = `You caught ${species[type].name}!`;
+      buddy.caught(type);
       shot.caught.x = direction > 0 ? -55 / width : 1 + 55 / width;
     } else {
       notice.textContent = "The fish got away. Try again!";
     }
     shot = null;
-    castButton.removeAttribute("aria-disabled");
-    castButton.textContent = "Cast hook";
+    if (!buddy.airborne()) {
+      castButton.removeAttribute("aria-disabled");
+      castButton.textContent = "Cast hook";
+    }
   }
 }
 
@@ -287,7 +292,8 @@ function frame(now) {
       swimmer.direction, Math.sin(elapsed * 8 + swimmer.phase) * .14);
   }
   drawDock();
-  drawRod();
+  if (!buddy.airborne()) drawRod();
+  buddy.draw();
   requestAnimationFrame(frame);
 }
 
@@ -295,12 +301,21 @@ GameUI.fitCanvas(canvas, (cssWidth, cssHeight) => {
   width = cssWidth * height / cssHeight;
 });
 
-lake.addEventListener("click", cast);
+lake.addEventListener("click", event => {
+  const box = canvas.getBoundingClientRect();
+  const x = (event.clientX-box.left)*width/box.width;
+  const y = (event.clientY-box.top)*height/box.height;
+  if (buddy.hit(x,y)) buddy.pet();
+  else cast();
+});
 castButton.addEventListener("click", cast);
 document.addEventListener("keydown", event => {
-  if (event.code !== "Space" || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]")) return;
+  if (event.code !== "Space" && event.code !== "KeyC") return;
   event.preventDefault();
-  if (!event.repeat) cast();
+  if (event.repeat) return;
+  if (event.code === "KeyC") buddy.pet();
+  else cast();
 });
 requestAnimationFrame(frame);

@@ -10,11 +10,11 @@ a{margin-right:auto}
 #sound svg{width:65%}
 h1{position:absolute;left:49%;translate:-50% 0;white-space:nowrap;font-size:4.5cqw;margin:0;letter-spacing:.05em;transform:rotate(-2deg);-webkit-text-stroke:.65cqw #fff;paint-order:stroke fill;filter:drop-shadow(0 .26cqw #d99958)}
 h1 span{color:#ea663f}
-#stage{border:clamp(2px,.4cqw,5px) solid #754530;border-radius:3.5cqw;overflow:hidden;box-shadow:0 .6cqw #e49e65,0 .85cqw #77442c;touch-action:manipulation}
+#stage{border:clamp(2px,.4cqw,5px) solid #754530;border-radius:3.5cqw;overflow:hidden;box-shadow:0 .6cqw #e49e65,0 .85cqw #77442c;touch-action:none}
 svg{display:block;width:100%;overflow:visible}
 footer{justify-content:center;gap:4cqw;padding:2cqw 0 .5cqw;font-size:2.2cqw}
 #paws{gap:.7cqw}
-#paws svg{width:2.9cqw}
+#paws svg{width:2.2cqw}
 [data-toy],#cat{cursor:pointer;outline:none}
 [data-toy]:focus-visible .ring,#cat:focus-visible .ring{stroke:#007f78;stroke-width:5;stroke-dasharray:9 6}
 .twinkle,.breath,.tail{transform-box:fill-box;transform-origin:center;animation:shine 1.8s ease-in-out infinite alternate;pointer-events:none}
@@ -28,7 +28,7 @@ footer{justify-content:center;gap:4cqw;padding:2cqw 0 .5cqw;font-size:2.2cqw}
  header{padding-bottom:3cqw}
  h1{font-size:6.6cqw;left:45%}
  footer{font-size:3.7cqw;flex-direction:column;gap:1.6cqw;padding-top:3.3cqw}
- #paws{gap:1.7cqw}#paws svg{width:5.5cqw}
+ #paws{gap:1.3cqw}#paws svg{width:4.2cqw}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #rooms{display:flex;gap:1cqw;padding:0 0 1.6cqw}
@@ -44,3 +44,15 @@ footer{justify-content:center;gap:4cqw;padding:2cqw 0 .5cqw;font-size:2.2cqw}
  #rooms svg{width:8cqw}
  #rooms small{font-size:2.8cqw}
 }
+
+#world{transition:transform .42s ease-in-out}
+#stage svg{overflow:hidden}
+#stage{cursor:grab}
+#stage:active{cursor:grabbing}
+#rooms small{font-variant-numeric:tabular-nums}
+@media(max-aspect-ratio:1/1){
+ #rooms button{font-size:3.35cqw}
+ #rooms small{font-size:2.55cqw}
+ #rooms svg{width:7cqw}
+}
+@media(prefers-reduced-motion:reduce){#world{transition:none}}

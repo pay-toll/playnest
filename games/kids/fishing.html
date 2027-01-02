@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/fishing.css">
   <script defer src="../../shared/js/game-ui.js"></script>
   <script defer src="js/controls.js"></script>
+  <script defer src="js/ragdoll.js"></script>
   <script defer src="js/fishing.js"></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
     <header class="masthead">
       <div>
         <h1>Little Lake</h1>
-        <p>Wait for the swing, then tap to catch a fish!</p>
+        <p>Tap the lake to fish. Tap kitty 3 times for trouble!</p>
       </div>
       <div class="total"><span aria-hidden="true">🪣</span><div><strong id="total">0</strong><span> caught</span></div></div>
     </header>
@@ -33,7 +34,7 @@
         <button id="cast" class="cast" type="button">Cast hook</button>
         <button id="fullscreen" class="option" type="button">Full screen</button>
       </div>
-      <span class="shortcut">Click the lake or press <kbd>Space</kbd></span>
+      <span class="shortcut"><kbd>Space</kbd> to fish or rescue · <kbd>C</kbd> to pet kitty</span>
     </section>
 
     <section class="collection" aria-labelledby="collection-title">
